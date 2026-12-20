@@ -1,0 +1,196 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4
+version: "v0.4"
+
+project:
+  name: "Reading the Voids, Theorem 1: the OG and the cut OG have nonzero Dehn invariants"
+  description: >-
+    DICTO's paper "Reading the Voids" (paper #96) proves, as its Theorem 1,
+    that DICTO's Ogdoecontahedron (the OG) and the cut OG have nonzero Dehn
+    invariants. This entry proves Theorem 1 in Lean. Each solid is the
+    solution set of its face inequalities, exact in Q(sqrt 5) (the OG with 80
+    faces, the cut OG with 92), and its Dehn invariant is the one defined
+    from the set alone in the registered Dehn Canon entry: at an edge point
+    the angle is read from the cone of directions that stay in the set,
+    modulo rational multiples of pi, and the invariant sums the lengths of
+    the points of each angle class tensored with the class. The entry gives
+    both invariants exactly: the OG's is 60 kite-kite edges plus 120
+    hexagon-rim edges, the cut OG's is 120 hexagon-rim edges plus 60
+    triangle-pentagon edges, each class with one length and one angle. The
+    hexagon-rim angle is not a rational multiple of pi (Niven's theorem in
+    Mathlib) and the two lengths of each solid are rationally independent, so
+    neither invariant is zero, nor that of any similar copy (any position,
+    any positive scale, mirror images included). Not formalised: that the
+    two solids share their 120 hexagon-rim edges as segments, and the claim
+    that the obstruction lives only on those edges as a separate statement.
+  authors:
+    - name: "DICTO"
+      orcid: "0009-0001-2620-2036"
+      github: "DICTOR-Master"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "DICTO"
+      orcid: "0009-0001-2620-2036"
+      github: "DICTOR-Master"
+
+classification:
+  arxiv: ["math.MG"]
+  msc2020: ["52B45", "52B10", "03B35"]
+
+sources:
+  - title: "Reading the Voids: Spherical Waves, Harmonics and Golden Bricks in the Gaps of a Packing"
+    authors:
+      - name: "DICTO"
+        orcid: "0009-0001-2620-2036"
+        github: "DICTOR-Master"
+    id: "doi:10.5281/zenodo.25417664"
+    type: "paper"
+    location: "Zenodo, paper #96, version 4 (19 December 2026); Theorem 1"
+    relationship: "formalizes"
+    note: >-
+      Theorem 1 (the OG and the cut OG have nonzero Dehn invariants) is
+      og_dehn_ne_zero and cutOG_dehn_ne_zero, with the exact invariants
+      og_dehn and cutOG_dehn and the versions for similar copies. The OG and
+      its name are DICTO's. Not formalised: that the two solids share their
+      120 hexagon-rim edges as segments, and that the obstruction lives only
+      on those edges, as separate statements; Theorem 2 and the rest of the
+      paper.
+    license: "CC-BY-SA-4.0"
+    author_endorsement: "participated"
+  - title: "Ueber den Rauminhalt"
+    authors:
+      - "M. Dehn"
+    id: "doi:10.1007/BF01448001"
+    type: "paper"
+    location: "Mathematische Annalen 55 (1901) 465-478"
+    relationship: "background"
+    note: "Cited only. The Dehn invariant."
+    author_endorsement: "n/a"
+  - title: "The Dehn Canon: Hilbert's Third Problem, Machine-Checked"
+    authors:
+      - name: "DICTO"
+        orcid: "0009-0001-2620-2036"
+        github: "DICTOR-Master"
+    id: "doi:10.5281/zenodo.24383552"
+    type: "paper"
+    location: "Zenodo; its Lean development is the registered Palomar entry PALOMAR-2026-11-20-000003"
+    relationship: "background"
+    note: >-
+      The development whose set-defined Dehn invariant, edge reading
+      (IsEdgeData.dehnSet_eq) and similar copies this entry uses; 25 of its
+      modules are included unchanged under Packets/Canon.
+    author_endorsement: "participated"
+
+related_formalizations:
+  - id: "https://github.com/DICTOR-Master/dehn-canon-lean/blob/9ea20f6dfd64fc3f10f64b1fb59a754a77e5cf57/Challenge.lean"
+    relationship: "other"
+    note: >-
+      The Dehn Canon entry (PALOMAR-2026-11-20-000003): the set-defined Dehn
+      invariant and Hilbert's third problem. This entry's library contains 25
+      of its modules unchanged (imports renamed to Packets.Canon), and its
+      Challenge copies the Canon's definitions of the invariant (ratPi, Angle,
+      DehnSpace, edgeTerm, sol, tcone, linSpace, wedgeSet, wedgeAngle, theta,
+      edgeAngle, dehnSet, R3, IsSimilarCopy) unchanged; it adds the OG, the
+      cut OG and their invariants.
+  - id: "https://github.com/DICTOR-Master/dehn-packets-lean"
+    relationship: "other"
+    note: >-
+      DICTO's Dehn Packets entry (PALOMAR-2026-11-26-000007, commit
+      8bdd1e15f66e03959cd05438056da909762c7682; two icosahedral pairs that
+      cannot fill space). Shared: the same 25 Dehn Canon modules and the exact-arithmetic
+      module Packets/Exact.lean (codes in Z[sqrt d] checked by decide
+      +kernel). Its solids, tilings and theorems are not used here, and this
+      entry's solids (the OG and the cut OG) and theorems are not in it.
+
+status:
+  scope: >-
+    Formalised (Challenge, eight theorems): og_dehn and cutOG_dehn (the
+    exact Dehn invariants of the OG and the cut OG, two edge terms each);
+    og_dehn_ne_zero and cutOG_dehn_ne_zero (Theorem 1);
+    og_similarCopy_dehn_ne_zero and cutOG_similarCopy_dehn_ne_zero (every
+    similar copy); og_paper_dehn_ne_zero and cutOG_paper_dehn_ne_zero (the
+    solids at the paper's scale). Not formalised: that the two solids share
+    their 120 hexagon-rim edges as segments (og_dehn and cutOG_dehn show 120
+    edges of each in the same angle class, of the same length at the paper's
+    scale); the claim that the obstruction lives only on those edges, as a
+    separate statement; Theorem 2 and the rest of the paper.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus (Anthropic)"]
+      framework: "Claude Code (Opus)"
+      tool_setup: >-
+        A Claude Code agent wrote the definitions, the statements and the
+        proofs, the exact Q(sqrt 5) generator of the solids' edge data (plain
+        Python, scripts/gen_og.py) and the generator of the Challenge from the
+        Lean sources (scripts/mk_challenge.py), and ran the Lake builds and
+        the comparator against Mathlib v4.35.0-rc2 on a Linux compute machine.
+      cost:
+        wall_time: "about two days (19 and 21 December 2026)"
+        spend_usd: "subscription-based"
+        hardware: "local Linux machine"
+      prompting_notes: >-
+        DICTO found the result (paper #96) and asked for its Theorem 1 in
+        Lean, on the model of his Dehn Packets entry.
+  spend_usd: "subscription-based"
+  notes: >-
+    DICTO posed the formalization and directed the work; every definition,
+    statement and proof was written by the agent. The build was checked by a
+    full recompilation and #print axioms (only propext, Classical.choice and
+    Quot.sound), and two altered statements (121 hexagon-rim edges; the cut
+    OG's two angle classes exchanged) were each rejected. No independent
+    human line-by-line audit of the Lean code has been made.
+
+fidelity:
+  divergences: >-
+    (1) The Dehn invariant is defined from the set (dehnSet, as in the Dehn
+    Canon): at a point where the directions v with v and -v in the tangent
+    cone span a line K, the angle is 2 pi times the area of the cone's part
+    of the unit disc of K-perp over the disc's area, modulo rational
+    multiples of pi; the invariant sums, over angle classes, the
+    1-dimensional Hausdorff measure of the points of each class tensored
+    with the class. (2) The solids are given by face normals and offsets in
+    Q(sqrt 5), the OG's corners being the paper's times 342 and the cut OG's
+    times 18, so that every code is in Z[sqrt 5]; og_paper_dehn_ne_zero and
+    cutOG_paper_dehn_ne_zero are the solids at the paper's scale. (3) A
+    similar copy is a positive scaling followed by an isometry (reflections
+    allowed). (4) Angles in the exact invariants are written as
+    arccos(-c), c the cosine of the angle between the outer normals; the
+    paper gives the same angles in degrees.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The Challenge is generated mechanically from the Lean sources
+    (scripts/mk_challenge.py), so every definition and statement is the
+    library's own text (the one change: the namespaces DehnCanon.Library and
+    PacketsGen become ReadingTheVoids); the Solution is the Challenge word
+    for word with each proof taken from the library, and a script checks
+    this. The solids' edge data were generated by an exact script and are
+    rechecked in Lean. The comparator was run locally with Lean's kernel,
+    NanoDa and con-ron.
+
+alignment:
+  namespace: "ReadingTheVoids"
+  statements:
+    - source: "#96, Theorem 1 (the OG)"
+      lean: "ReadingTheVoids.og_dehn_ne_zero"
+      module: "Challenge"
+      status: "proved"
+      note: "With the exact invariant og_dehn and the similar-copy versions."
+    - source: "#96, Theorem 1 (the cut OG)"
+      lean: "ReadingTheVoids.cutOG_dehn_ne_zero"
+      module: "Challenge"
+      status: "proved"
+      note: "With the exact invariant cutOG_dehn and the similar-copy versions."
+
+acknowledgements: >-
+  Mathlib (inner product spaces, measure theory, Niven's theorem) and the
+  Lean FRO toolchain; the Palomar template. M. Dehn (1901), whose invariant
+  the result rests on.

@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ReadingTheVoids.og_dehn",
+    "ReadingTheVoids.og_dehn_ne_zero",
+    "ReadingTheVoids.cutOG_dehn",
+    "ReadingTheVoids.cutOG_dehn_ne_zero",
+    "ReadingTheVoids.og_similarCopy_dehn_ne_zero",
+    "ReadingTheVoids.cutOG_similarCopy_dehn_ne_zero",
+    "ReadingTheVoids.og_paper_dehn_ne_zero",
+    "ReadingTheVoids.cutOG_paper_dehn_ne_zero"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
