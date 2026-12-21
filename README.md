@@ -51,8 +51,10 @@ corners at each edge, an interior point, boundedness), every fact checked again 
 codes in ℤ[√5] (`Packets/Exact.lean`). `Packets/OGDehn.lean` sorts the 180 edges of each solid into two classes by squared
 length and reads each dihedral angle from the Gram values of its two face normals (`angOK`, `decide +kernel`); the
 Canon's edge reading `IsEdgeData.dehnSet_eq` then gives the invariant exactly (`dehnSet_two_classes`). The two lengths of
-each solid are rationally independent (`not_mem_span_of_sq`) and `arccos(-cHex) ∉ ℚπ` (`Packets/OGAngles.lean`: Niven's
-theorem in Mathlib and the integrality of `2p` for an algebraic integer `p + q√5`), so neither invariant is zero. Similar
+each solid are rationally independent (`not_mem_span_of_sq`) and `arccos(-cHex) ∉ ℚπ` (`Packets/OGAngles.lean`: Mathlib's
+`Real.isIntegral_two_mul_cos_rat_mul_pi` applied to twice the hexagon-rim angle: if the angle were a rational multiple of π,
+twice its cosine would be an algebraic integer, which would force the quadratic trace to be an integer, whereas here it is
+−28/109), so neither invariant is zero. Similar
 copies follow from the Canon's `dehnSet_similarCopy_eq_zero_iff`.
 
 ## Files
@@ -95,8 +97,8 @@ smaller machines). The entry is submitted through Palomar's form, https://submit
 ## Credits
 
 The Dehn invariant is M. Dehn's (Ueber den Rauminhalt, Math. Ann. 55, 1901). The OG (Ogdoecontahedron) and its name are
-DICTO's. The set-defined angle and the edge reading are those of DICTO's *The Dehn Canon*. Niven's theorem is used from
-Mathlib.
+DICTO's. The set-defined angle and the edge reading are those of DICTO's *The Dehn Canon*. Mathlib's `Real.isIntegral_two_mul_cos_rat_mul_pi` (the integrality form of
+Niven's theorem) is used for the angle step.
 
 ## Papers
 
