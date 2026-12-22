@@ -9,7 +9,12 @@
     "ReadingTheVoids.og_similarCopy_dehn_ne_zero",
     "ReadingTheVoids.cutOG_similarCopy_dehn_ne_zero",
     "ReadingTheVoids.og_paper_dehn_ne_zero",
-    "ReadingTheVoids.cutOG_paper_dehn_ne_zero"
+    "ReadingTheVoids.cutOG_paper_dehn_ne_zero",
+    "ReadingTheVoids.shared_rim_edges",
+    "ReadingTheVoids.og_obstruction_on_edges",
+    "ReadingTheVoids.cutOG_obstruction_on_edges",
+    "ReadingTheVoids.og_dehn_on_edges",
+    "ReadingTheVoids.cutOG_dehn_on_edges"
   ],
   "definition_names": [],
   "permitted_axioms": [

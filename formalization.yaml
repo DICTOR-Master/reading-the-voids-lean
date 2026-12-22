@@ -3,7 +3,7 @@
 version: "v0.4"
 
 project:
-  name: "Reading the Voids, Theorem 1: the OG and the cut OG have nonzero Dehn invariants"
+  name: "Reading the Voids, Theorem 1: the OG and the cut OG have nonzero Dehn invariants, share their 120 hexagon-rim edges, and the obstruction lives only on the edges"
   description: >-
     DICTO's paper "Reading the Voids" (paper #96) proves, as its Theorem 1,
     that DICTO's Ogdoecontahedron (the OG) and the cut OG have nonzero Dehn
@@ -21,9 +21,16 @@ project:
     Real.isIntegral_two_mul_cos_rat_mul_pi: twice its cosine would be an
     algebraic integer, forcing an integer trace, whereas the trace is -28/109) and the two lengths of each solid are rationally independent, so
     neither invariant is zero, nor that of any similar copy (any position,
-    any positive scale, mirror images included). Not formalised: that the
-    two solids share their 120 hexagon-rim edges as segments, and the claim
-    that the obstruction lives only on those edges as a separate statement.
+    any positive scale, mirror images included). Version 2 adds the rest of
+    Theorem 1 as the paper states it. An edge of a set is an exposed segment
+    (a segment on which some linear function takes its maximum over the set
+    and nowhere else in it). At the paper's scale there are 120 different
+    segments, each of length sqrt(3)(sqrt(5) - 1)/9, each an edge of the OG
+    and an edge of the cut OG, with the hexagon-rim angle class in both
+    solids at every point inside them: the two solids share their 120
+    hexagon-rim edges. For each solid every point with a nonzero angle class
+    lies on an edge, and the Dehn invariant is the same sum taken over the
+    points of the edges only: the obstruction lives only on the edges.
   authors:
     - name: "DICTO"
       orcid: "0009-0001-2620-2036"
@@ -51,11 +58,12 @@ sources:
     note: >-
       Theorem 1 (the OG and the cut OG have nonzero Dehn invariants) is
       og_dehn_ne_zero and cutOG_dehn_ne_zero, with the exact invariants
-      og_dehn and cutOG_dehn and the versions for similar copies. The OG and
-      its name are DICTO's. Not formalised: that the two solids share their
-      120 hexagon-rim edges as segments, and that the obstruction lives only
-      on those edges, as separate statements; Theorem 2 and the rest of the
-      paper.
+      og_dehn and cutOG_dehn and the versions for similar copies; its
+      statement in the abstract ("they share their 120 hexagon-rim edges,
+      and the obstruction lives only on the edges") is shared_rim_edges,
+      og_obstruction_on_edges and cutOG_obstruction_on_edges, with
+      og_dehn_on_edges and cutOG_dehn_on_edges. The OG and its name are
+      DICTO's. Not formalised: Theorem 2 and the rest of the paper.
     license: "CC-BY-SA-4.0"
     author_endorsement: "participated"
   - title: "Ueber den Rauminhalt"
@@ -105,16 +113,21 @@ related_formalizations:
 
 status:
   scope: >-
-    Formalised (Challenge, eight theorems): og_dehn and cutOG_dehn (the
+    Formalised (Challenge, thirteen theorems): og_dehn and cutOG_dehn (the
     exact Dehn invariants of the OG and the cut OG, two edge terms each);
     og_dehn_ne_zero and cutOG_dehn_ne_zero (Theorem 1);
     og_similarCopy_dehn_ne_zero and cutOG_similarCopy_dehn_ne_zero (every
     similar copy); og_paper_dehn_ne_zero and cutOG_paper_dehn_ne_zero (the
-    solids at the paper's scale). Not formalised: that the two solids share
-    their 120 hexagon-rim edges as segments (og_dehn and cutOG_dehn show 120
-    edges of each in the same angle class, of the same length at the paper's
-    scale); the claim that the obstruction lives only on those edges, as a
-    separate statement; Theorem 2 and the rest of the paper.
+    solids at the paper's scale); shared_rim_edges (the two solids share
+    their 120 hexagon-rim edges: 120 different segments, each an exposed
+    segment of both solids at the paper's scale, of length
+    sqrt(3)(sqrt(5) - 1)/9, with the hexagon-rim angle class in both);
+    og_obstruction_on_edges and cutOG_obstruction_on_edges (every point
+    with a nonzero angle class lies on an edge) and og_dehn_on_edges and
+    cutOG_dehn_on_edges (the invariant read on the edges alone). Not
+    formalised: Theorem 2 (the room adaptors and DICTO's Bull-horns OG
+    adaptor) and the rest of the paper (waves, rooms, golden bricks,
+    computed in floating point).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -131,7 +144,7 @@ automation:
         Lean sources (scripts/mk_challenge.py), and ran the Lake builds and
         the comparator against Mathlib v4.35.0-rc2 on a Linux compute machine.
       cost:
-        wall_time: "about two days (19 and 21 December 2026)"
+        wall_time: "about three days (19, 21 and 22 December 2026)"
         spend_usd: "subscription-based"
         hardware: "local Linux machine"
       prompting_notes: >-
@@ -142,8 +155,10 @@ automation:
     DICTO posed the formalization and directed the work; every definition,
     statement and proof was written by the agent. The build was checked by a
     full recompilation and #print axioms (only propext, Classical.choice and
-    Quot.sound), and two altered statements (121 hexagon-rim edges; the cut
-    OG's two angle classes exchanged) were each rejected. No independent
+    Quot.sound), and five altered statements (121 hexagon-rim edges; the cut
+    OG's two angle classes exchanged; the shared edges with the
+    triangle-pentagon angle class; the shared edges of half the length; the
+    OG's obstruction on the cut OG's edges) were each rejected. No independent
     human line-by-line audit of the Lean code has been made.
 
 fidelity:
@@ -190,9 +205,19 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "With the exact invariant cutOG_dehn and the similar-copy versions."
+    - source: "#96, Theorem 1 (abstract): they share their 120 hexagon-rim edges"
+      lean: "ReadingTheVoids.shared_rim_edges"
+      module: "Challenge"
+      status: "proved"
+      note: "At the paper's scale; edges as exposed segments of the solution sets."
+    - source: "#96, Theorem 1 (abstract): the obstruction lives only on the edges"
+      lean: "ReadingTheVoids.og_obstruction_on_edges"
+      module: "Challenge"
+      status: "proved"
+      note: "With cutOG_obstruction_on_edges, og_dehn_on_edges and cutOG_dehn_on_edges."
 
 acknowledgements: >-
-  Mathlib (inner product spaces, measure theory,
+  Mathlib (inner product spaces, measure theory, exposed sets of convex analysis,
   Real.isIntegral_two_mul_cos_rat_mul_pi) and the
   Lean FRO toolchain; the Palomar template. M. Dehn (1901), whose invariant
   the result rests on.

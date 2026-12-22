@@ -5,7 +5,7 @@ public import Mathlib
 @[expose] public section
 
 /-!
-# Reading the Voids, Theorem 1: the OG and the cut OG have nonzero Dehn invariants
+# Reading the Voids, Theorem 1: the OG and the cut OG have nonzero Dehn invariants, share their 120 hexagon-rim edges, and the obstruction lives only on the edges
 
 **Informal statement.** The Dehn invariant `dehnSet P` is defined from the set `P` alone, in `ℝ ⊗[ℚ] (ℝ / ℚπ)`, as in
 DICTO's *The Dehn Canon*: at a point `x` of `P` the directions that stay in `P` form a cone (`tcone`); where the
@@ -13,7 +13,9 @@ directions `v` with `v` and `-v` both in it span a line `K` (`linSpace`), the an
 unit disc of `Kᗮ` in the cone (`wedgeAngle`), taken modulo rational multiples of π (`theta`, `edgeAngle`); `dehnSet P`
 sums, over the angle classes `θ`, the 1-dimensional Hausdorff measure of the points of class `θ`, tensored with `θ`.
 `edgeTerm L θ` is `L ⊗ (θ mod ℚπ)`. A similar copy (`IsSimilarCopy P Q`) is `P` scaled by `a > 0` and moved by an
-isometry (reflections allowed).
+isometry (reflections allowed). An edge of a set `P` is an exposed segment (Mathlib's `IsExposed`): a segment `[p, q]`,
+`p ≠ q`, on which some linear function takes its maximum over `P` and nowhere else in `P`; `edgeSet P` is the union
+of the edges of `P`.
 
 The OG (DICTO's Ogdoecontahedron, `ogSet`, 80 faces) and the cut OG (`cogSet`, also `cutOGSet`, 92 faces) are the
 solution sets of their face inequalities `⟪N k, x⟫ ≤ B k`, exact in ℚ(√5); the OG's corners are those of the paper
@@ -27,9 +29,16 @@ times 342, the cut OG's times 18.
 4. `cutOG_dehn_ne_zero` (**Theorem 1, the cut OG**): `dehnSet cogSet ≠ 0`.
 5. `og_similarCopy_dehn_ne_zero`, `cutOG_similarCopy_dehn_ne_zero`: the same for every similar copy;
    `og_paper_dehn_ne_zero`, `cutOG_paper_dehn_ne_zero`: in particular at the paper's scale.
+6. `shared_rim_edges` (**they share their 120 hexagon-rim edges**): at the paper's scale (`ogSet` shrunk by 342,
+   `cutOGSet` by 18) there are 120 different segments, each of length √3(√5 - 1)/9, each an edge of the OG and an edge
+   of the cut OG, and at every point inside each of them both solids have the angle class `arccos(-cHex)`.
+7. `og_obstruction_on_edges`, `cutOG_obstruction_on_edges` (**the obstruction lives only on the edges**): every point
+   where the solid's angle class is not zero lies on an edge of the solid.
+8. `og_dehn_on_edges`, `cutOG_dehn_on_edges`: each Dehn invariant is the same sum taken over the points of the edges
+   only.
 
 **Sources.** DICTO, *Reading the Voids: Spherical Waves, Harmonics and Golden Bricks in the Gaps of a Packing*
-(paper #96), Zenodo, version 4, doi:10.5281/zenodo.25417664: Theorem 1. The Dehn invariant is M. Dehn's (Math. Ann. 55,
+(paper #96), Zenodo, version 4, doi:10.5281/zenodo.25417664: Theorem 1 and its statement in the abstract. The Dehn invariant is M. Dehn's (Math. Ann. 55,
 1901); its set-defined form is that of DICTO's *The Dehn Canon* (Palomar PALOMAR-2026-11-20-000003). The OG is
 DICTO's. Every definition and statement is copied character for character from the Lean library (namespaces
 `DehnCanon.Library` and `PacketsGen`, here `ReadingTheVoids`) by `scripts/mk_challenge.py`; the comment before each
@@ -225,6 +234,17 @@ abbrev cutOGSet : Set R3 := cogSet
 
 end
 
+-- from OGEdges.lean
+section
+open scoped RealInnerProductSpace TensorProduct Pointwise
+open Set Module MeasureTheory
+
+/-- **The edges of a set** `P`: the union of its exposed segments, the segments `[p, q]` (`p ≠ q`) on which some linear
+function takes its maximum over `P` and nowhere else in `P`. -/
+def edgeSet (P : Set R3) : Set R3 := ⋃₀ {S | ∃ p q : R3, p ≠ q ∧ S = segment ℝ p q ∧ IsExposed ℝ P S}
+
+end
+
 -- from OGDehn.lean
 section
 open scoped RealInnerProductSpace TensorProduct Pointwise
@@ -266,6 +286,48 @@ theorem og_paper_dehn_ne_zero : dehnSet ((342 : ℝ)⁻¹ • ogSet) ≠ 0 := by
 
 /-- At the paper's scale: the cut OG with the paper's corners (`cogSet` shrunk by 18). -/
 theorem cutOG_paper_dehn_ne_zero : dehnSet ((18 : ℝ)⁻¹ • cutOGSet) ≠ 0 := by
+  sorry
+
+end
+
+-- from OGEdges.lean
+section
+open scoped RealInnerProductSpace TensorProduct Pointwise
+open Set Module MeasureTheory
+
+/-- **The OG and the cut OG share their 120 hexagon-rim edges.** At the paper's scale (`ogSet` shrunk by 342,
+`cutOGSet` by 18) there are 120 different segments, each of length √3(√5 - 1)/9, each an edge (an exposed segment) of
+the OG and of the cut OG, and at every point inside each of them both solids have the hexagon-rim angle class
+`arccos(-cHex)`. -/
+theorem shared_rim_edges : ∃ s : Fin 120 → R3 × R3,
+    Function.Injective (fun i => segment ℝ (s i).1 (s i).2) ∧ ∀ i, (s i).1 ≠ (s i).2 ∧
+      dist (s i).1 (s i).2 = √3 * (√5 - 1) / 9 ∧
+      IsExposed ℝ ((342 : ℝ)⁻¹ • ogSet) (segment ℝ (s i).1 (s i).2) ∧
+      IsExposed ℝ ((18 : ℝ)⁻¹ • cutOGSet) (segment ℝ (s i).1 (s i).2) ∧
+      ∀ x ∈ openSegment ℝ (s i).1 (s i).2,
+        edgeAngle ((342 : ℝ)⁻¹ • ogSet) x = (Submodule.Quotient.mk (Real.arccos (-cHex)) : Angle) ∧
+        edgeAngle ((18 : ℝ)⁻¹ • cutOGSet) x = (Submodule.Quotient.mk (Real.arccos (-cHex)) : Angle) := by
+  sorry
+
+/-- **The obstruction lives only on the edges (the OG)**: every point where the OG's angle class is not zero lies on
+an edge of the OG. -/
+theorem og_obstruction_on_edges : {x | edgeAngle ogSet x ≠ 0} ⊆ edgeSet ogSet := by
+  sorry
+
+/-- **The obstruction lives only on the edges (the cut OG)**: every point where the cut OG's angle class is not zero
+lies on an edge of the cut OG. -/
+theorem cutOG_obstruction_on_edges : {x | edgeAngle cutOGSet x ≠ 0} ⊆ edgeSet cutOGSet := by
+  sorry
+
+/-- The OG's Dehn invariant read on its edges alone: the same sum over the angle classes, of the length of the points
+**of the edges** of each class, tensored with the class. -/
+theorem og_dehn_on_edges : dehnSet ogSet =
+    ∑ᶠ θ : Angle, (μH[1] {x | x ∈ edgeSet ogSet ∧ edgeAngle ogSet x = θ}).toReal ⊗ₜ[ℚ] θ := by
+  sorry
+
+/-- The cut OG's Dehn invariant read on its edges alone. -/
+theorem cutOG_dehn_on_edges : dehnSet cutOGSet =
+    ∑ᶠ θ : Angle, (μH[1] {x | x ∈ edgeSet cutOGSet ∧ edgeAngle cutOGSet x = θ}).toReal ⊗ₜ[ℚ] θ := by
   sorry
 
 end

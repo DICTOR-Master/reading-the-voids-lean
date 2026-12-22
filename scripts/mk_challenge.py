@@ -59,9 +59,13 @@ DEFS = [
     ("GenOG.lean", "open scoped RealInnerProductSpace Real\nopen Set Module", ["ogN", "ogB", "ogSet"], ""),
     ("GenCutOG.lean", "open scoped RealInnerProductSpace Real\nopen Set Module", ["cogN", "cogB", "cogSet"], ""),
     ("OGDehn.lean", "open scoped RealInnerProductSpace TensorProduct Pointwise\nopen Set", ["cutOGSet"], ""),
+    ("OGEdges.lean", "open scoped RealInnerProductSpace TensorProduct Pointwise\nopen Set Module MeasureTheory", ["edgeSet"],
+     ""),
 ]
 
-THEOREMS = [
+# (library file, the opens of its section, [(theorem, proof term in the library)])
+THEOREM_FILES = [
+    ("OGDehn.lean", "open scoped RealInnerProductSpace TensorProduct Pointwise\nopen Set", [
     ("og_dehn", "PacketsGen.og_dehn"),
     ("og_dehn_ne_zero", "PacketsGen.og_dehn_ne_zero"),
     ("cutOG_dehn", "PacketsGen.cutOG_dehn"),
@@ -70,10 +74,18 @@ THEOREMS = [
     ("cutOG_similarCopy_dehn_ne_zero", "PacketsGen.cutOG_similarCopy_dehn_ne_zero h"),
     ("og_paper_dehn_ne_zero", "PacketsGen.og_paper_dehn_ne_zero"),
     ("cutOG_paper_dehn_ne_zero", "PacketsGen.cutOG_paper_dehn_ne_zero"),
+    ]),
+    ("OGEdges.lean", "open scoped RealInnerProductSpace TensorProduct Pointwise\nopen Set Module MeasureTheory", [
+    ("shared_rim_edges", "PacketsGen.shared_rim_edges"),
+    ("og_obstruction_on_edges", "PacketsGen.og_obstruction_on_edges"),
+    ("cutOG_obstruction_on_edges", "PacketsGen.cutOG_obstruction_on_edges"),
+    ("og_dehn_on_edges", "PacketsGen.og_dehn_on_edges"),
+    ("cutOG_dehn_on_edges", "PacketsGen.cutOG_dehn_on_edges"),
+    ]),
 ]
 
 HEADER = '''/-!
-# Reading the Voids, Theorem 1: the OG and the cut OG have nonzero Dehn invariants
+# Reading the Voids, Theorem 1: the OG and the cut OG have nonzero Dehn invariants, share their 120 hexagon-rim edges, and the obstruction lives only on the edges
 
 **Informal statement.** The Dehn invariant `dehnSet P` is defined from the set `P` alone, in `ℝ ⊗[ℚ] (ℝ / ℚπ)`, as in
 DICTO's *The Dehn Canon*: at a point `x` of `P` the directions that stay in `P` form a cone (`tcone`); where the
@@ -81,7 +93,9 @@ directions `v` with `v` and `-v` both in it span a line `K` (`linSpace`), the an
 unit disc of `Kᗮ` in the cone (`wedgeAngle`), taken modulo rational multiples of π (`theta`, `edgeAngle`); `dehnSet P`
 sums, over the angle classes `θ`, the 1-dimensional Hausdorff measure of the points of class `θ`, tensored with `θ`.
 `edgeTerm L θ` is `L ⊗ (θ mod ℚπ)`. A similar copy (`IsSimilarCopy P Q`) is `P` scaled by `a > 0` and moved by an
-isometry (reflections allowed).
+isometry (reflections allowed). An edge of a set `P` is an exposed segment (Mathlib's `IsExposed`): a segment `[p, q]`,
+`p ≠ q`, on which some linear function takes its maximum over `P` and nowhere else in `P`; `edgeSet P` is the union
+of the edges of `P`.
 
 The OG (DICTO's Ogdoecontahedron, `ogSet`, 80 faces) and the cut OG (`cogSet`, also `cutOGSet`, 92 faces) are the
 solution sets of their face inequalities `⟪N k, x⟫ ≤ B k`, exact in ℚ(√5); the OG's corners are those of the paper
@@ -95,9 +109,16 @@ times 342, the cut OG's times 18.
 4. `cutOG_dehn_ne_zero` (**Theorem 1, the cut OG**): `dehnSet cogSet ≠ 0`.
 5. `og_similarCopy_dehn_ne_zero`, `cutOG_similarCopy_dehn_ne_zero`: the same for every similar copy;
    `og_paper_dehn_ne_zero`, `cutOG_paper_dehn_ne_zero`: in particular at the paper's scale.
+6. `shared_rim_edges` (**they share their 120 hexagon-rim edges**): at the paper's scale (`ogSet` shrunk by 342,
+   `cutOGSet` by 18) there are 120 different segments, each of length √3(√5 - 1)/9, each an edge of the OG and an edge
+   of the cut OG, and at every point inside each of them both solids have the angle class `arccos(-cHex)`.
+7. `og_obstruction_on_edges`, `cutOG_obstruction_on_edges` (**the obstruction lives only on the edges**): every point
+   where the solid's angle class is not zero lies on an edge of the solid.
+8. `og_dehn_on_edges`, `cutOG_dehn_on_edges`: each Dehn invariant is the same sum taken over the points of the edges
+   only.
 
 **Sources.** DICTO, *Reading the Voids: Spherical Waves, Harmonics and Golden Bricks in the Gaps of a Packing*
-(paper #96), Zenodo, version 4, doi:10.5281/zenodo.25417664: Theorem 1. The Dehn invariant is M. Dehn's (Math. Ann. 55,
+(paper #96), Zenodo, version 4, doi:10.5281/zenodo.25417664: Theorem 1 and its statement in the abstract. The Dehn invariant is M. Dehn's (Math. Ann. 55,
 1901); its set-defined form is that of DICTO's *The Dehn Canon* (Palomar PALOMAR-2026-11-20-000003). The OG is
 DICTO's. Every definition and statement is copied character for character from the Lean library (namespaces
 `DehnCanon.Library` and `PacketsGen`, here `ReadingTheVoids`) by `scripts/mk_challenge.py`; the comment before each
@@ -108,7 +129,7 @@ group names its file. The Lean code was written with Claude (Anthropic).
 def build(solution):
     out = ["module", "", "public import Mathlib"]
     if solution:
-        out.append("public import Packets.OGDehn")
+        out.append("public import Packets.OGEdges")
     out += ["", "@[expose] public section", "", HEADER, "", "namespace ReadingTheVoids", ""]
     for fname, opens, names, variables in DEFS:
         out += [f"-- from {fname.split('/')[-1]}", "section"]
@@ -120,13 +141,14 @@ def build(solution):
         for n in names:
             out += block(fname, n) + [""]
         out += ["end", ""]
-    out += ["-- from OGDehn.lean", "section",
-            "open scoped RealInnerProductSpace TensorProduct Pointwise", "open Set", ""]
-    for name, proof in THEOREMS:
-        out.append(statement("OGDehn.lean", name) + " := by")
-        out.append(f"  exact {proof}" if solution else "  sorry")
-        out.append("")
-    out += ["end", "", "end ReadingTheVoids", ""]
+    for fname, opens, theorems in THEOREM_FILES:
+        out += [f"-- from {fname}", "section"] + opens.split("\n") + [""]
+        for name, proof in theorems:
+            out.append(statement(fname, name) + " := by")
+            out.append(f"  exact {proof}" if solution else "  sorry")
+            out.append("")
+        out += ["end", ""]
+    out += ["end ReadingTheVoids", ""]
     return "\n".join(out)
 
 

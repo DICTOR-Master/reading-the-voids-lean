@@ -1,7 +1,10 @@
-# Reading the Voids, Theorem 1: the OG and the cut OG have nonzero Dehn invariants (Lean 4 + Mathlib)
+# Reading the Voids, Theorem 1: the OG and the cut OG have nonzero Dehn invariants, share their 120 hexagon-rim edges, and the obstruction lives only on the edges (Lean 4 + Mathlib)
 
 A Lean 4 / Mathlib formalisation of **Theorem 1 of DICTO's paper *Reading the Voids: Spherical Waves, Harmonics and
 Golden Bricks in the Gaps of a Packing*** (paper #96, Zenodo, version 4, DICTO DOI: 10.5281/zenodo.25417664).
+
+Version 2 (22 December 2026) adds the rest of Theorem 1 as the paper states it: the two solids share their 120
+hexagon-rim edges, and the obstruction lives only on the edges (five theorems, module `Packets/OGEdges.lean`).
 
 Author and maintainer: DICTO. The Lean code was written with Claude (Anthropic); see `formalization.yaml`, section
 `automation`.
@@ -15,6 +18,8 @@ measure) of the points of each class tensored with the class, in `ℝ ⊗[ℚ] (
 
 The OG (DICTO's Ogdoecontahedron, `ogSet`, 80 faces) and the cut OG (`cogSet`, also `cutOGSet`, 92 faces) are given by
 their face inequalities, exact in ℚ(√5): the OG with the paper's corners times 342, the cut OG with them times 18.
+An edge of a set `P` is an exposed segment (Mathlib's `IsExposed`): a segment `[p, q]`, `p ≠ q`, on which some linear
+function takes its maximum over `P` and nowhere else in `P`; `edgeSet P` is the union of the edges of `P`.
 
 - `og_dehn`: `dehnSet ogSet = edgeTerm (60 * (54 + 6 * √5)) (arccos (-cKK)) + edgeTerm (120 * (38 * √3 * (√5 - 1))) (arccos (-cHex))`
   (60 kite–kite edges, 120 kite–hexagon edges, the hexagon rims).
@@ -26,9 +31,15 @@ their face inequalities, exact in ℚ(√5): the OG with the paper's corners tim
   mirror images included) has a nonzero Dehn invariant; `og_paper_dehn_ne_zero`, `cutOG_paper_dehn_ne_zero`: in
   particular the solids at the paper's scale (`ogSet` shrunk by 342, `cogSet` by 18).
 
-Here `cHex = √((51 + 18√5)/109)`, `cTP = √((445 + 16√5)/545)`, `cKK = (80 + 9√5)/109`. At the paper's scale the
-hexagon-rim edges of both solids have the same length, 38√3(√5 - 1)/342 = 2√3(√5 - 1)/18 = √3(√5 - 1)/9, and the same
-angle class `arccos(-cHex)`: this is read off `og_dehn` and `cutOG_dehn` and is not a separate Lean statement.
+- `shared_rim_edges` (**they share their 120 hexagon-rim edges**): at the paper's scale (`ogSet` shrunk by 342,
+  `cutOGSet` by 18) there are 120 different segments, each of length √3(√5 - 1)/9, each an edge of the OG and an edge
+  of the cut OG, and at every point inside each of them both solids have the hexagon-rim angle class `arccos(-cHex)`.
+- `og_obstruction_on_edges`, `cutOG_obstruction_on_edges` (**the obstruction lives only on the edges**):
+  `{x | edgeAngle P x ≠ 0} ⊆ edgeSet P` for the OG and for the cut OG: every point where the angle class is not zero
+  lies on an edge.
+- `og_dehn_on_edges`, `cutOG_dehn_on_edges`: `dehnSet P` is the same sum taken over the points of `edgeSet P` only.
+
+Here `cHex = √((51 + 18√5)/109)`, `cTP = √((445 + 16√5)/545)`, `cKK = (80 + 9√5)/109`.
 
 ## Correspondence with the paper
 
@@ -37,11 +48,12 @@ angle class `arccos(-cHex)`: this is read off `og_dehn` and `cutOG_dehn` and is 
 | Theorem 1, the OG | `og_dehn_ne_zero` (with the exact invariant `og_dehn`) |
 | Theorem 1, the cut OG | `cutOG_dehn_ne_zero` (with the exact invariant `cutOG_dehn`) |
 | Theorem 1 at any size and position | `og_similarCopy_dehn_ne_zero`, `cutOG_similarCopy_dehn_ne_zero`, `og_paper_dehn_ne_zero`, `cutOG_paper_dehn_ne_zero` |
+| Theorem 1 (abstract): "they share their 120 hexagon-rim edges"; proof: "the same 120 hexagon-rim edges" | `shared_rim_edges` |
+| Theorem 1 (abstract): "the obstruction lives only on the edges" | `og_obstruction_on_edges`, `cutOG_obstruction_on_edges`, `og_dehn_on_edges`, `cutOG_dehn_on_edges` |
 
-Not formalised: that the two solids share their 120 hexagon-rim edges as segments (the cut OG lying in the OG); that the
-obstruction lives only on those edges, as a separate statement (the proofs of `og_dehn_ne_zero` and
-`cutOG_dehn_ne_zero` use the hexagon-rim term: its angle is not a rational multiple of π and the two edge lengths of each
-solid are rationally independent); Theorem 2 and the rest of the paper (waves, rooms, golden bricks).
+Not formalised: Theorem 2 (the room adaptors of the lattice packings and DICTO's Bull-horns OG adaptor carry minus the
+OG's invariant, or a third of it) and the rest of the paper (waves, rooms, golden bricks, computed in floating point);
+the paper's numerical evidence that the OG's angles are independent of those of the golden pieces.
 
 ## Proof account
 
@@ -57,13 +69,23 @@ twice its cosine would be an algebraic integer, which would force the quadratic 
 −28/109), so neither invariant is zero. Similar
 copies follow from the Canon's `dehnSet_similarCopy_eq_zero_iff`.
 
+`Packets/OGEdges.lean` proves, for every solid with edge data: scaled edge data (`IsEdgeData.smul`); each edge is an
+exposed segment when the only corners on both of its faces are its two ends (`IsEdgeData.isExposed`, the linear function
+`⟪n i + n j, ·⟫` of the edge's two face normals); different edges have different segments (`IsEdgeData.segment_inj`);
+inside an edge the angle class is that of its two faces; and a point with a nonzero angle class lies on an edge when
+every corner ends an edge (`IsEdgeData.mem_edge_of_edgeAngle_ne_zero`, from the Canon's `faceSet_edge` and
+`faceSet_subset_corners`). For the two solids the conditions are checked by `decide +kernel` on the codes, and the OG's
+120 rim edges (class 1) and the cut OG's (class 0) are matched end to end: the OG's corner codes are 19 times the cut
+OG's (scales 342 and 18), so at the paper's scale the segments coincide.
+
 ## Files
 
 | file | content |
 |---|---|
-| `Challenge.lean` | the definitions and the eight statements, every proof `sorry`; imports only Mathlib |
+| `Challenge.lean` | the definitions and the thirteen statements, every proof `sorry`; imports only Mathlib |
 | `Solution.lean` | the same text, each proof taken from the library |
 | `Packets/OGDehn.lean` | the exact invariants and Theorem 1 |
+| `Packets/OGEdges.lean` | the shared hexagon-rim edges and the obstruction on the edges |
 | `Packets/OGAngles.lean` | the three angle classes; `arccos(-cHex)` is not a rational multiple of π |
 | `Packets/GenOG.lean`, `Packets/GenCutOG.lean` | generated solids and edge data |
 | `Packets/OGBase.lean`, `Packets/Exact.lean` | exact codes in ℤ[√d] and their evaluation |
@@ -76,7 +98,7 @@ repository has its own root modules `Challenge` and `Solution`, which would shad
 `Packets/Exact.lean` are in DICTO's entry *Dehn Packets* (https://github.com/DICTOR-Master/dehn-packets-lean, Palomar
 PALOMAR-2026-11-26-000007).
 
-Toolchain `leanprover/lean4:v4.35.0-rc2`, Mathlib `v4.35.0-rc2`. The eight theorems depend only on the axioms `propext`,
+Toolchain `leanprover/lean4:v4.35.0-rc2`, Mathlib `v4.35.0-rc2`. The thirteen theorems depend only on the axioms `propext`,
 `Classical.choice` and `Quot.sound`. Neither `sorry` (outside `Challenge.lean`) nor `native_decide` is used. Every Lean
 file uses the module system.
 
