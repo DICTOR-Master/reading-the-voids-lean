@@ -148,7 +148,7 @@ automation:
         spend_usd: "subscription-based"
         hardware: "local Linux machine"
       prompting_notes: >-
-        DICTO found the result (paper #96) and asked for its Theorem 1 in
+        DICTO found the result (paper #96) and proposed its Theorem 1 in
         Lean, on the model of his Dehn Packets entry.
   spend_usd: "subscription-based"
   notes: >-
