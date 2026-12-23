@@ -42,7 +42,9 @@ angle `wedgeAngle` is `α` (the number whose class modulo ℚπ is the angle cla
 - `rim_edges_all` (with `shared_rim_edges`, **they share their 120 hexagon-rim edges**): at the paper's scale
   `edgesAtAngle (342⁻¹ • ogSet) (arccos (-cHex)) = edgesAtAngle (18⁻¹ • cutOGSet) (arccos (-cHex))`, and this set has
   120 elements (`Set.ncard`): the edges of the OG of the hexagon-rim dihedral angle are those of the cut OG, 120 of
-  them; so the 120 segments of `shared_rim_edges` are all of them.
+  them. This statement alone gives the paper's sentence. `shared_rim_edges` adds the length of 120 common edges and
+  gives their angle as a class modulo ℚπ; both proofs use the same 120 segments (the library's list `rimOG`), but that the
+  segments of `shared_rim_edges` are the 120 of `rim_edges_all` is not a compared statement.
 - `og_obstruction_on_edges`, `cutOG_obstruction_on_edges` (**the obstruction lives only on the edges**):
   `{x | edgeAngle P x ≠ 0} ⊆ edgeSet P` for the OG and for the cut OG (stated for `ogSet` and `cutOGSet`, the solids at
   342 and 18 times the paper's scale; the scaled versions are not separate statements): every point where the angle class is not zero
@@ -51,7 +53,8 @@ angle `wedgeAngle` is `α` (the number whose class modulo ℚπ is the angle cla
 
 What the compared statements say about counts and faces. In `og_dehn` and `cutOG_dehn` the numbers 60 and 120 are
 factors of the total lengths. That each solid has exactly 120 edges of the hexagon-rim dihedral angle, the same for
-both, is the compared `rim_edges_all`. That the OG has exactly 60 kite–kite edges (length 54 + 6√5) and the cut OG 60
+both, is the compared `rim_edges_all` (stated at the paper's scale; `og_dehn` and `cutOG_dehn` are for `ogSet` and
+`cogSet`, 342 and 18 times it, and that scaling keeps the edges is not a separate statement). That the OG has exactly 60 kite–kite edges (length 54 + 6√5) and the cut OG 60
 triangle–pentagon edges (length 4) is proved in the library on the generated edge data (`og_card0`, `cog_card1`, with
 `og_ned`, `cog_ned`, in `Packets/OGDehn.lean`); these lemmas are not compared. `rim_edges_all` is stated for the real
 angle; whether some other edge has the same angle class modulo ℚπ as the hexagon rims is not stated. The names of the
@@ -94,13 +97,16 @@ exposed segment when the only corners on both of its faces are its two ends (`Is
 `⟪n i + n j, ·⟫` of the edge's two face normals); different edges have different segments (`IsEdgeData.segment_inj`);
 inside an edge the angle class is that of its two faces; and a point with a nonzero angle class lies on an edge when
 every corner ends an edge (`IsEdgeData.mem_edge_of_edgeAngle_ne_zero`, from the Canon's `faceSet_edge` and
-`faceSet_subset_corners`); and the edges of a given dihedral angle are the segments of the edges of that angle
+`faceSet_subset_corners`); and, in ℝ³, when the two face normals of every edge are linearly independent and the only corners on both faces of an
+edge are its two ends, the edges of a given dihedral angle are the segments of the edges of that angle
 (`IsEdgeData.edgesAtAngle_eq`: a point inside an exposed segment that is not a corner, where the directions span a
 line, lies inside an edge, and an exposed segment through a point inside an edge is that edge; the real angle is π
 minus the angle between the two face normals, the Canon's `wedgeAngle_two_planes`). For the two solids the conditions
-are checked by `decide +kernel` on the codes, and the OG's 120 rim edges (class 1) and the cut OG's (class 0) are
-matched end to end: the OG's corner codes are 19 times the cut OG's (scales 342 and 18), so at the paper's scale the
-segments coincide. Each edge's real angle is read from the Gram values of its face normals as `arccos(-c)`
+are checked by `decide +kernel` on the codes (`og_ends2`, `cog_ends2`, `og_corner_edge`, `cog_corner_edge`; the
+independence of the normals comes with the angle check, `og_angle`, `cog_angle`). Two lists of 120 edges, `rimOG` and
+`rimCOG`, hold the OG's edges of class 1 and the cut OG's of class 0 (`rim_cls`), without repetition (`rim_lt`), and
+every edge of the class is in its list (`rim_all`, `rimc_all`); they are matched end to end (`rim_same`): the OG's
+corner codes are 19 times the cut OG's (scales 342 and 18), so at the paper's scale the segments coincide. Each edge's real angle is read from the Gram values of its face normals as `arccos(-c)`
 (`angle_of_angOK`); the kite–kite and triangle–pentagon angles are not the hexagon-rim angle (`arccos_cKK_ne`,
 `arccos_cTP_ne`: the squares of the cosines differ in ℚ(√5)).
 

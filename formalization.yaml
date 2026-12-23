@@ -19,7 +19,7 @@ project:
     at the hexagon-rim angle, for the cut OG 120 * 2 sqrt 3 (sqrt 5 - 1) at the
     hexagon-rim angle plus 60 * 4 at the triangle-pentagon angle. The factor
     120 is the number of edges at the hexagon-rim angle of each solid
-    (rim_edges_all); that 60 counts the kite-kite edges of the OG and the
+    (rim_edges_all, stated at the paper's scale); that 60 counts the kite-kite edges of the OG and the
     triangle-pentagon edges of the cut OG is checked in the library, outside
     the comparison, and the face names are the paper's. The
     hexagon-rim angle is not a rational multiple of pi (Mathlib's
@@ -190,7 +190,7 @@ fidelity:
     paper gives the same angles in degrees. (5) The counts 60 and 120
     enter og_dehn and cutOG_dehn as factors of total lengths. That each
     solid has exactly 120 edges of the hexagon-rim dihedral angle, the same
-    for both, is the compared rim_edges_all, stated for the real angle
+    for both, is the compared rim_edges_all, stated at the paper's scale and for the real angle
     (wedgeAngle), not for the class modulo rational multiples of pi; that
     60 counts the kite-kite edges of the OG and the triangle-pentagon edges
     of the cut OG is checked on the edge data in the library (og_card0,
