@@ -158,7 +158,8 @@ automation:
     Quot.sound), and five altered statements (121 hexagon-rim edges; the cut
     OG's two angle classes exchanged; the shared edges with the
     triangle-pentagon angle class; the shared edges of half the length; the
-    OG's obstruction on the cut OG's edges) were each rejected. No independent
+    OG's obstruction on the cut OG's edges) were each rejected (controls run
+    during development, not part of this repository). No independent
     human line-by-line audit of the Lean code has been made.
 
 fidelity:
@@ -176,7 +177,12 @@ fidelity:
     similar copy is a positive scaling followed by an isometry (reflections
     allowed). (4) Angles in the exact invariants are written as
     arccos(-c), c the cosine of the angle between the outer normals; the
-    paper gives the same angles in degrees.
+    paper gives the same angles in degrees. (5) The counts 60 and 120
+    enter og_dehn and cutOG_dehn as factors of total lengths, and
+    shared_rim_edges states 120 different shared edges; that these count
+    all the edges of each class is checked on the edge data in the library
+    (og_card0, og_card1, cog_card0, cog_card1), outside the comparison. The
+    face names (kite, hexagon, triangle, pentagon) are the paper's.
 
 review:
   status: "self-assessed"
@@ -215,6 +221,42 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "With cutOG_obstruction_on_edges, og_dehn_on_edges and cutOG_dehn_on_edges."
+    - source: "#96, Theorem 1 (the exact invariant of the OG)"
+      lean: "ReadingTheVoids.og_dehn"
+      module: "Challenge"
+      status: "proved"
+    - source: "#96, Theorem 1 (the exact invariant of the cut OG)"
+      lean: "ReadingTheVoids.cutOG_dehn"
+      module: "Challenge"
+      status: "proved"
+    - source: "#96, Theorem 1 (every similar copy of the OG)"
+      lean: "ReadingTheVoids.og_similarCopy_dehn_ne_zero"
+      module: "Challenge"
+      status: "proved"
+    - source: "#96, Theorem 1 (every similar copy of the cut OG)"
+      lean: "ReadingTheVoids.cutOG_similarCopy_dehn_ne_zero"
+      module: "Challenge"
+      status: "proved"
+    - source: "#96, Theorem 1 (the OG at the paper's scale)"
+      lean: "ReadingTheVoids.og_paper_dehn_ne_zero"
+      module: "Challenge"
+      status: "proved"
+    - source: "#96, Theorem 1 (the cut OG at the paper's scale)"
+      lean: "ReadingTheVoids.cutOG_paper_dehn_ne_zero"
+      module: "Challenge"
+      status: "proved"
+    - source: "#96, Theorem 1 (abstract): the obstruction lives only on the edges (the cut OG)"
+      lean: "ReadingTheVoids.cutOG_obstruction_on_edges"
+      module: "Challenge"
+      status: "proved"
+    - source: "#96, Theorem 1 (abstract): the invariant as a sum over the edges (the OG)"
+      lean: "ReadingTheVoids.og_dehn_on_edges"
+      module: "Challenge"
+      status: "proved"
+    - source: "#96, Theorem 1 (abstract): the invariant as a sum over the edges (the cut OG)"
+      lean: "ReadingTheVoids.cutOG_dehn_on_edges"
+      module: "Challenge"
+      status: "proved"
 
 acknowledgements: >-
   Mathlib (inner product spaces, measure theory, exposed sets of convex analysis,

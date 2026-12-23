@@ -35,9 +35,20 @@ function takes its maximum over `P` and nowhere else in `P`; `edgeSet P` is the 
   `cutOGSet` by 18) there are 120 different segments, each of length √3(√5 - 1)/9, each an edge of the OG and an edge
   of the cut OG, and at every point inside each of them both solids have the hexagon-rim angle class `arccos(-cHex)`.
 - `og_obstruction_on_edges`, `cutOG_obstruction_on_edges` (**the obstruction lives only on the edges**):
-  `{x | edgeAngle P x ≠ 0} ⊆ edgeSet P` for the OG and for the cut OG: every point where the angle class is not zero
+  `{x | edgeAngle P x ≠ 0} ⊆ edgeSet P` for the OG and for the cut OG (stated for `ogSet` and `cutOGSet`, the solids at
+  342 and 18 times the paper's scale; the scaled versions are not separate statements): every point where the angle class is not zero
   lies on an edge.
 - `og_dehn_on_edges`, `cutOG_dehn_on_edges`: `dehnSet P` is the same sum taken over the points of `edgeSet P` only.
+
+What the compared statements say about counts and faces. In `og_dehn` and `cutOG_dehn` the numbers 60 and 120 are
+factors of the total lengths. That the OG has exactly 60 edges of length 54 + 6√5 and 120 of length 38√3(√5 − 1), and
+the cut OG 120 and 60, is proved in the library on the generated edge data (`og_card0`, `og_card1`, `cog_card0`,
+`cog_card1`, with `og_ned`, `cog_ned`, in `Packets/OGDehn.lean`); these lemmas are not compared. `shared_rim_edges`
+states that there are 120 different common edges with the angle class arccos(−cHex); that neither solid has further
+edges of that class is again `og_card1` and `cog_card0`. The names of the faces (kites, hexagons, triangles, pentagons),
+and with them "kite–kite", "hexagon-rim" and "triangle–pentagon", and the counts of 80 and 92 faces, are the paper's
+description of the two solids: no compared statement describes the shape of a face or says that each listed inequality
+is a face.
 
 Here `cHex = √((51 + 18√5)/109)`, `cTP = √((445 + 16√5)/545)`, `cKK = (80 + 9√5)/109`.
 
