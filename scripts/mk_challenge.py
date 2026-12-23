@@ -59,7 +59,7 @@ DEFS = [
     ("GenOG.lean", "open scoped RealInnerProductSpace Real\nopen Set Module", ["ogN", "ogB", "ogSet"], ""),
     ("GenCutOG.lean", "open scoped RealInnerProductSpace Real\nopen Set Module", ["cogN", "cogB", "cogSet"], ""),
     ("OGDehn.lean", "open scoped RealInnerProductSpace TensorProduct Pointwise\nopen Set", ["cutOGSet"], ""),
-    ("OGEdges.lean", "open scoped RealInnerProductSpace TensorProduct Pointwise\nopen Set Module MeasureTheory", ["edgeSet"],
+    ("OGEdges.lean", "open scoped RealInnerProductSpace TensorProduct Pointwise\nopen Set Module MeasureTheory", ["edgeSet", "edgesAtAngle"],
      ""),
 ]
 
@@ -77,6 +77,7 @@ THEOREM_FILES = [
     ]),
     ("OGEdges.lean", "open scoped RealInnerProductSpace TensorProduct Pointwise\nopen Set Module MeasureTheory", [
     ("shared_rim_edges", "PacketsGen.shared_rim_edges"),
+    ("rim_edges_all", "PacketsGen.rim_edges_all"),
     ("og_obstruction_on_edges", "PacketsGen.og_obstruction_on_edges"),
     ("cutOG_obstruction_on_edges", "PacketsGen.cutOG_obstruction_on_edges"),
     ("og_dehn_on_edges", "PacketsGen.og_dehn_on_edges"),
@@ -90,39 +91,43 @@ HEADER = '''/-!
 **Informal statement.** The Dehn invariant `dehnSet P` is defined from the set `P` alone, in `ℝ ⊗[ℚ] (ℝ / ℚπ)`, as in
 DICTO's *The Dehn Canon*: at a point `x` of `P` the directions that stay in `P` form a cone (`tcone`); where the
 directions `v` with `v` and `-v` both in it span a line `K` (`linSpace`), the angle at `x` is 2π times the share of the
-unit disc of `Kᗮ` in the cone (`wedgeAngle`), taken modulo rational multiples of π (`theta`, `edgeAngle`); `dehnSet P`
-sums, over the angle classes `θ`, the 1-dimensional Hausdorff measure of the points of class `θ`, tensored with `θ`.
-`edgeTerm L θ` is `L ⊗ (θ mod ℚπ)`. A similar copy (`IsSimilarCopy P Q`) is `P` scaled by `a > 0` and moved by an
-isometry (reflections allowed). An edge of a set `P` is an exposed segment (Mathlib's `IsExposed`): a segment `[p, q]`,
-`p ≠ q`, on which some linear function takes its maximum over `P` and nowhere else in `P`; `edgeSet P` is the union
-of the edges of `P`.
+unit disc of `Kᗮ` in the cone (`wedgeAngle`, a real number), taken modulo rational multiples of π (`theta`,
+`edgeAngle`); `dehnSet P` sums, over the angle classes `θ`, the 1-dimensional Hausdorff measure of the points of class
+`θ`, tensored with `θ`. `edgeTerm L θ` is `L ⊗ (θ mod ℚπ)`. A similar copy (`IsSimilarCopy P Q`) is `P` scaled by
+`a > 0` and moved by an isometry (reflections allowed). An edge of a set `P` is an exposed segment (Mathlib's
+`IsExposed`): a segment `[p, q]`, `p ≠ q`, on which some linear function takes its maximum over `P` and nowhere else in
+`P`; `edgeSet P` is the union of the edges of `P`; `edgesAtAngle P α` is the set of the edges of `P` at every point
+inside which `linSpace` is a line and the real angle `wedgeAngle` is `α` (the edges of dihedral angle `α`).
 
-The OG (DICTO's Ogdoecontahedron, `ogSet`, 80 faces) and the cut OG (`cogSet`, also `cutOGSet`, 92 faces) are the
-solution sets of their face inequalities `⟪N k, x⟫ ≤ B k`, exact in ℚ(√5); the OG's corners are those of the paper
-times 342, the cut OG's times 18.
+The OG (DICTO's Ogdoecontahedron, `ogSet`, 80 inequalities) and the cut OG (`cogSet`, also `cutOGSet`, 92
+inequalities) are the solution sets of their face inequalities `⟪N k, x⟫ ≤ B k`, exact in ℚ(√5); the OG's corners
+are those of the paper times 342, the cut OG's times 18. The hexagon-rim angle is `arccos(-cHex)`.
 
-1. `og_dehn`: the OG's invariant is 60 kite–kite edges of length 54 + 6√5 at the angle `arccos(-cKK)` plus 120
-   kite–hexagon (hexagon-rim) edges of length 38√3(√5 - 1) at `arccos(-cHex)`.
+1. `og_dehn`: the OG's invariant is `60 · (54 + 6√5) ⊗ arccos(-cKK) + 120 · 38√3(√5 - 1) ⊗ arccos(-cHex)`
+   (the paper's 60 kite–kite and 120 hexagon-rim edges).
 2. `og_dehn_ne_zero` (**Theorem 1, the OG**): `dehnSet ogSet ≠ 0`.
-3. `cutOG_dehn`: the cut OG's invariant is 120 hexagon-rim edges of length 2√3(√5 - 1) at `arccos(-cHex)` plus 60
-   triangle–pentagon edges of length 4 at `arccos(-cTP)`.
+3. `cutOG_dehn`: the cut OG's invariant is `120 · 2√3(√5 - 1) ⊗ arccos(-cHex) + 60 · 4 ⊗ arccos(-cTP)`
+   (the paper's 120 hexagon-rim and 60 triangle–pentagon edges).
 4. `cutOG_dehn_ne_zero` (**Theorem 1, the cut OG**): `dehnSet cogSet ≠ 0`.
 5. `og_similarCopy_dehn_ne_zero`, `cutOG_similarCopy_dehn_ne_zero`: the same for every similar copy;
    `og_paper_dehn_ne_zero`, `cutOG_paper_dehn_ne_zero`: in particular at the paper's scale.
-6. `shared_rim_edges` (**they share their 120 hexagon-rim edges**): at the paper's scale (`ogSet` shrunk by 342,
-   `cutOGSet` by 18) there are 120 different segments, each of length √3(√5 - 1)/9, each an edge of the OG and an edge
-   of the cut OG, and at every point inside each of them both solids have the angle class `arccos(-cHex)`.
-7. `og_obstruction_on_edges`, `cutOG_obstruction_on_edges` (**the obstruction lives only on the edges**): every point
+6. `shared_rim_edges`: at the paper's scale (`ogSet` shrunk by 342, `cutOGSet` by 18) there are 120 different
+   segments, each of length √3(√5 - 1)/9, each an edge of the OG and an edge of the cut OG, and at every point inside
+   each of them both solids have the angle class `arccos(-cHex)`.
+7. `rim_edges_all` (with 6, **they share their 120 hexagon-rim edges**): at the paper's scale the edges of the OG of
+   dihedral angle `arccos(-cHex)` are the edges of the cut OG of that angle, and there are 120 of them.
+8. `og_obstruction_on_edges`, `cutOG_obstruction_on_edges` (**the obstruction lives only on the edges**): every point
    where the solid's angle class is not zero lies on an edge of the solid.
-8. `og_dehn_on_edges`, `cutOG_dehn_on_edges`: each Dehn invariant is the same sum taken over the points of the edges
+9. `og_dehn_on_edges`, `cutOG_dehn_on_edges`: each Dehn invariant is the same sum taken over the points of the edges
    only.
 
 **Sources.** DICTO, *Reading the Voids: Spherical Waves, Harmonics and Golden Bricks in the Gaps of a Packing*
-(paper #96), Zenodo, version 4, doi:10.5281/zenodo.25417664: Theorem 1 and its statement in the abstract. The Dehn invariant is M. Dehn's (Math. Ann. 55,
-1901); its set-defined form is that of DICTO's *The Dehn Canon* (Palomar PALOMAR-2026-11-20-000003). The OG is
-DICTO's. Every definition and statement is copied character for character from the Lean library (namespaces
-`DehnCanon.Library` and `PacketsGen`, here `ReadingTheVoids`) by `scripts/mk_challenge.py`; the comment before each
-group names its file. The Lean code was written with Claude (Anthropic).
+(paper #96), Zenodo, version 4, doi:10.5281/zenodo.25417664: Theorem 1 and its statement in the abstract. The Dehn
+invariant is M. Dehn's (Math. Ann. 55, 1901); its set-defined form is that of DICTO's *The Dehn Canon* (Palomar
+PALOMAR-2026-11-20-000003). The OG is DICTO's. Every definition and statement is copied character for character from
+the Lean library (namespaces `DehnCanon.Library` and `PacketsGen`, here `ReadingTheVoids`) by
+`scripts/mk_challenge.py`; the comment before each group names its file. The Lean code was written with Claude
+(Anthropic).
 -/'''
 
 

@@ -8,27 +8,34 @@ project:
     DICTO's paper "Reading the Voids" (paper #96) proves, as its Theorem 1,
     that DICTO's Ogdoecontahedron (the OG) and the cut OG have nonzero Dehn
     invariants. This entry proves Theorem 1 in Lean. Each solid is the
-    solution set of its face inequalities, exact in Q(sqrt 5) (the OG with 80
-    faces, the cut OG with 92), and its Dehn invariant is the one defined
+    solution set of its face inequalities, exact in Q(sqrt 5) (80
+    inequalities for the OG, 92 for the cut OG), and its Dehn invariant is the one defined
     from the set alone in the registered Dehn Canon entry: at an edge point
     the angle is read from the cone of directions that stay in the set,
     modulo rational multiples of pi, and the invariant sums the lengths of
     the points of each angle class tensored with the class. The entry gives
-    both invariants exactly: the OG's is 60 kite-kite edges plus 120
-    hexagon-rim edges, the cut OG's is 120 hexagon-rim edges plus 60
-    triangle-pentagon edges, each class with one length and one angle. The
+    both invariants exactly, two edge terms each: for the OG the total length
+    60 (54 + 6 sqrt 5) at the kite-kite angle plus 120 * 38 sqrt 3 (sqrt 5 - 1)
+    at the hexagon-rim angle, for the cut OG 120 * 2 sqrt 3 (sqrt 5 - 1) at the
+    hexagon-rim angle plus 60 * 4 at the triangle-pentagon angle. The factor
+    120 is the number of edges at the hexagon-rim angle of each solid
+    (rim_edges_all); that 60 counts the kite-kite edges of the OG and the
+    triangle-pentagon edges of the cut OG is checked in the library, outside
+    the comparison, and the face names are the paper's. The
     hexagon-rim angle is not a rational multiple of pi (Mathlib's
     Real.isIntegral_two_mul_cos_rat_mul_pi: twice its cosine would be an
     algebraic integer, forcing an integer trace, whereas the trace is -28/109) and the two lengths of each solid are rationally independent, so
     neither invariant is zero, nor that of any similar copy (any position,
-    any positive scale, mirror images included). Version 2 adds the rest of
-    Theorem 1 as the paper states it. An edge of a set is an exposed segment
+    any positive scale, mirror images included). Version 2 (version 1 is
+    registered as PALOMAR-2026-12-21-000041, its eight theorems unchanged)
+    adds six statements for the rest of Theorem 1. An edge of a set is an exposed segment
     (a segment on which some linear function takes its maximum over the set
     and nowhere else in it). At the paper's scale there are 120 different
     segments, each of length sqrt(3)(sqrt(5) - 1)/9, each an edge of the OG
     and an edge of the cut OG, with the hexagon-rim angle class in both
-    solids at every point inside them: the two solids share their 120
-    hexagon-rim edges. For each solid every point with a nonzero angle class
+    solids at every point inside them; and the edges of the OG of the
+    hexagon-rim dihedral angle (a real angle) are exactly those of the cut OG,
+    120 of them: the two solids share their 120 hexagon-rim edges. For each solid every point with a nonzero angle class
     lies on an edge, and the Dehn invariant is the same sum taken over the
     points of the edges only: the obstruction lives only on the edges.
   authors:
@@ -61,7 +68,7 @@ sources:
       og_dehn and cutOG_dehn and the versions for similar copies; its
       statement in the abstract ("they share their 120 hexagon-rim edges,
       and the obstruction lives only on the edges") is shared_rim_edges,
-      og_obstruction_on_edges and cutOG_obstruction_on_edges, with
+      rim_edges_all, og_obstruction_on_edges and cutOG_obstruction_on_edges, with
       og_dehn_on_edges and cutOG_dehn_on_edges. The OG and its name are
       DICTO's. Not formalised: Theorem 2 and the rest of the paper.
     license: "CC-BY-SA-4.0"
@@ -100,7 +107,7 @@ related_formalizations:
       Challenge copies the Canon's definitions of the invariant (ratPi, Angle,
       DehnSpace, edgeTerm, sol, tcone, linSpace, wedgeSet, wedgeAngle, theta,
       edgeAngle, dehnSet, R3, IsSimilarCopy) unchanged; it adds the OG, the
-      cut OG and their invariants.
+      cut OG, their invariants and their edges.
   - id: "https://github.com/DICTOR-Master/dehn-packets-lean"
     relationship: "other"
     note: >-
@@ -113,15 +120,16 @@ related_formalizations:
 
 status:
   scope: >-
-    Formalised (Challenge, thirteen theorems): og_dehn and cutOG_dehn (the
+    Formalised (Challenge, fourteen theorems): og_dehn and cutOG_dehn (the
     exact Dehn invariants of the OG and the cut OG, two edge terms each);
     og_dehn_ne_zero and cutOG_dehn_ne_zero (Theorem 1);
     og_similarCopy_dehn_ne_zero and cutOG_similarCopy_dehn_ne_zero (every
     similar copy); og_paper_dehn_ne_zero and cutOG_paper_dehn_ne_zero (the
-    solids at the paper's scale); shared_rim_edges (the two solids share
-    their 120 hexagon-rim edges: 120 different segments, each an exposed
-    segment of both solids at the paper's scale, of length
+    solids at the paper's scale); shared_rim_edges (120 different segments,
+    each an exposed segment of both solids at the paper's scale, of length
     sqrt(3)(sqrt(5) - 1)/9, with the hexagon-rim angle class in both);
+    rim_edges_all (the edges of the hexagon-rim dihedral angle of the two
+    solids at the paper's scale are the same, 120 of them);
     og_obstruction_on_edges and cutOG_obstruction_on_edges (every point
     with a nonzero angle class lies on an edge) and og_dehn_on_edges and
     cutOG_dehn_on_edges (the invariant read on the edges alone). Not
@@ -144,7 +152,7 @@ automation:
         Lean sources (scripts/mk_challenge.py), and ran the Lake builds and
         the comparator against Mathlib v4.35.0-rc2 on a Linux compute machine.
       cost:
-        wall_time: "about three days (19, 21 and 22 December 2026)"
+        wall_time: "about four days (19, 21, 22 and 24 December 2026)"
         spend_usd: "subscription-based"
         hardware: "local Linux machine"
       prompting_notes: >-
@@ -155,10 +163,12 @@ automation:
     DICTO posed the formalization and directed the work; every definition,
     statement and proof was written by the agent. The build was checked by a
     full recompilation and #print axioms (only propext, Classical.choice and
-    Quot.sound), and five altered statements (121 hexagon-rim edges; the cut
+    Quot.sound), and seven altered statements (121 hexagon-rim edges; the cut
     OG's two angle classes exchanged; the shared edges with the
     triangle-pentagon angle class; the shared edges of half the length; the
-    OG's obstruction on the cut OG's edges) were each rejected (controls run
+    OG's obstruction on the cut OG's edges; in rim_edges_all, 121 edges, and
+    the triangle-pentagon angle in place of the hexagon-rim angle) were each
+    rejected, and the count 121 in rim_edges_all was refuted (controls run
     during development, not part of this repository). No independent
     human line-by-line audit of the Lean code has been made.
 
@@ -178,11 +188,14 @@ fidelity:
     allowed). (4) Angles in the exact invariants are written as
     arccos(-c), c the cosine of the angle between the outer normals; the
     paper gives the same angles in degrees. (5) The counts 60 and 120
-    enter og_dehn and cutOG_dehn as factors of total lengths, and
-    shared_rim_edges states 120 different shared edges; that these count
-    all the edges of each class is checked on the edge data in the library
-    (og_card0, og_card1, cog_card0, cog_card1), outside the comparison. The
-    face names (kite, hexagon, triangle, pentagon) are the paper's.
+    enter og_dehn and cutOG_dehn as factors of total lengths. That each
+    solid has exactly 120 edges of the hexagon-rim dihedral angle, the same
+    for both, is the compared rim_edges_all, stated for the real angle
+    (wedgeAngle), not for the class modulo rational multiples of pi; that
+    60 counts the kite-kite edges of the OG and the triangle-pentagon edges
+    of the cut OG is checked on the edge data in the library (og_card0,
+    cog_card1), outside the comparison. The face names (kite, hexagon,
+    triangle, pentagon) are the paper's.
 
 review:
   status: "self-assessed"
@@ -216,6 +229,11 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "At the paper's scale; edges as exposed segments of the solution sets."
+    - source: "#96, Theorem 1 (abstract): they share their 120 hexagon-rim edges (all of them)"
+      lean: "ReadingTheVoids.rim_edges_all"
+      module: "Challenge"
+      status: "proved"
+      note: "At the paper's scale; the edges of the hexagon-rim dihedral angle (real angle) of the two solids are the same, 120 of them."
     - source: "#96, Theorem 1 (abstract): the obstruction lives only on the edges"
       lean: "ReadingTheVoids.og_obstruction_on_edges"
       module: "Challenge"
