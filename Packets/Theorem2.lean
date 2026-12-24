@@ -11,7 +11,7 @@ Lean companion of DICTO's paper "Reading the Voids", **Theorem 2 and its consequ
 * `skin_dehn`: a cluster of pieces of Dehn invariant zero that covers a convex polytope `P`, minus the open `P`, has
   Dehn invariant `-dehnSet P` (the Golden Skin of the paper, for every cluster).
 * `og_network_packing`: the OGs of the body-centred double network do not overlap.
-* `roomAdaptor_fills`: the lattice translates of the room adaptor, with the open solids, fill space.
+* `roomAdaptor_fills`: the lattice translates of the room adaptor, with the open solids, cover space.
 No `sorry`. The Lean code was written with Claude (Anthropic).
 -/
 module
@@ -105,7 +105,7 @@ theorem skin_dehn {κ : Type} [Fintype κ] {C : κ → Set R3} {P : Set R3} (hC 
     simp only [neg_zero, zero_vadd]
     exact hk
 
-/-- **The room adaptor and the solids fill space.** The lattice translates of the room adaptor, with the open
+/-- **The room adaptor and the solids cover space.** The lattice translates of the room adaptor, with the open
 solids of the packing, cover all of space. -/
 theorem roomAdaptor_fills (b : Basis (Fin 3) ℝ R3) (c : R3) (P : Set R3) :
     (⋃ l ∈ latticeOf b, l +ᵥ roomAdaptor b c P) ∪ ⋃ l ∈ latticeOf b, interior (l +ᵥ P) = univ := by

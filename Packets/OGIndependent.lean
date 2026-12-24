@@ -1,6 +1,6 @@
 /-
 Lean companion of DICTO's paper "Reading the Voids": **the two angles of the OG are independent of π and of the
-three angles of the Platonic and golden pieces.**
+angles of the tetrahedron, the dodecahedron and the golden pieces.**
 
 `og_angles_independent`: if a rational combination
 `a · arccos(-cKK) + b · arccos(-cHex) + c · arccos(1/3) + d · arccos(1/√5) + e · arccos((3 - √5)/√(3(10 - 2√5)))
@@ -724,7 +724,8 @@ lemma int_of_den (x : ℚ) (M : ℕ) (h : x.den ∣ M) : ∃ m : ℤ, (M : ℚ) 
 lemma zpow_sq' (z : ℂ) (m : ℤ) : (z ^ m) ^ 2 = z ^ (m * 2) := by
   rw [zpow_mul]; exact (zpow_ofNat _ 2).symm
 
-/-- **The two angles of the OG are independent of π, of the Platonic angles and of the golden angles.** If
+/-- **The two angles of the OG are independent of π, of the tetrahedron's and the dodecahedron's angles and of the golden
+angles.** If
 `a · arccos(-cKK) + b · arccos(-cHex) + c · arccos(1/3) + d · arccos(1/√5) + e · arccos((3 - √5)/√(3(10 - 2√5)))
 + f · arccos((τ + 1)/(√3 √(τ + 2)))`, `τ = (1 + √5)/2`, is a rational multiple of π (`a`, …, `f` rational), then
 `a = 0` and `b = 0`. -/
@@ -872,7 +873,7 @@ lemma tp_relation : ∃ k : ℤ, 2 * aTP + aA + aN1 = π + k * (2 * π) := by
   simp at h3
   linarith
 
-/-- **The pentagon-edge angle of the cut OG is independent of π, of the Platonic angles and of the golden
+/-- **The pentagon-edge angle of the cut OG is independent of π, of the tetrahedron's and the dodecahedron's angles and of the golden
 angles.** If `a · arccos(-cTP) + c · arccos(1/3) + d · arccos(1/√5) + e · arccos((3 - √5)/√(3(10 - 2√5)))
 + f · arccos((τ + 1)/(√3 √(τ + 2)))` is a rational multiple of π, then `a = 0`. -/
 theorem cutOG_pentagon_angle_independent (a c d e f : ℚ)

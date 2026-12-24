@@ -68,8 +68,8 @@ the hole `(bullH, 0, 0)` among all holes minus the open OGs.
     all of whose dihedral angles are rational multiples of π (angle class `edgeAngle` zero at every point). `brick_dehn_zero`: every similar
     copy of the prolate or oblate golden rhombohedron (`goldProlateSet`, `goldOblateSet`), of the cube (`cubeSet 1`)
     or of the rhombic dodecahedron (`rdSet 1`) has Dehn invariant zero.
-16. `skin_dehn` (the Golden Skin, for every cluster): a finite cluster of convex polytopes of Dehn invariant zero
-    that covers a convex polytope `P`, minus the open `P`, has invariant `-dehnSet P`.
+16. `skin_dehn` (the Golden Skin, for every cluster): a finite cluster of convex polytopes of Dehn invariant zero,
+    with pairwise disjoint interiors, that covers a convex polytope `P`, minus the open `P`, has invariant `-dehnSet P`.
 17. `roomAdaptor_fills`: the lattice translates of the room adaptor, with the open solids, cover space.
 
 The angles (the paper gives numerical evidence; here it is proved).
@@ -82,7 +82,7 @@ The angles (the paper gives numerical evidence; here it is proved).
 
 The volumes (Mathlib's Lebesgue measure `MeasureTheory.volume` of the sets themselves).
 20. `og_volume`: `ogSet` has volume `32230080√5 - 25992000`; at the paper's scale (`ogSet` over 342) the OG has volume
-    `(1240√5 - 1000)/1539` ≈ 1.151861.
+    `(1240√5 - 1000)/1539` ≈ 1.151868.
 21. `bcc_cell_volume`: the Voronoi cell of the hole `(bullH, 0, 0)` among all holes has volume `(4/3) bullH³`, a
     third of the volume `4 bullH³` of the body-centred double network per OG.
 22. `bullHorns_volume` (**the volume of the Bull-horns OG adaptor**): `(4 bullH³ - vol OG)/3`; at the paper's scale
@@ -650,7 +650,7 @@ theorem skin_dehn {κ : Type} [Fintype κ] {C : κ → Set R3} {P : Set R3} (hC 
     dehnLocal ((⋃ k, C k) \ interior P) = -dehnSet P := by
   exact PacketsGen.skin_dehn hC hP hCd h0 hcov
 
-/-- **The room adaptor and the solids fill space.** The lattice translates of the room adaptor, with the open
+/-- **The room adaptor and the solids cover space.** The lattice translates of the room adaptor, with the open
 solids of the packing, cover all of space. -/
 theorem roomAdaptor_fills (b : Basis (Fin 3) ℝ R3) (c : R3) (P : Set R3) :
     (⋃ l ∈ latticeOf b, l +ᵥ roomAdaptor b c P) ∪ ⋃ l ∈ latticeOf b, interior (l +ᵥ P) = univ := by
@@ -662,7 +662,8 @@ end
 section
 open scoped Real
 
-/-- **The two angles of the OG are independent of π, of the Platonic angles and of the golden angles.** If
+/-- **The two angles of the OG are independent of π, of the tetrahedron's and the dodecahedron's angles and of the golden
+angles.** If
 `a · arccos(-cKK) + b · arccos(-cHex) + c · arccos(1/3) + d · arccos(1/√5) + e · arccos((3 - √5)/√(3(10 - 2√5)))
 + f · arccos((τ + 1)/(√3 √(τ + 2)))`, `τ = (1 + √5)/2`, is a rational multiple of π (`a`, …, `f` rational), then
 `a = 0` and `b = 0`. -/
@@ -673,7 +674,7 @@ theorem og_angles_independent (a b c d e f : ℚ)
     a = 0 ∧ b = 0 := by
   exact PacketsGen.og_angles_independent a b c d e f h
 
-/-- **The pentagon-edge angle of the cut OG is independent of π, of the Platonic angles and of the golden
+/-- **The pentagon-edge angle of the cut OG is independent of π, of the tetrahedron's and the dodecahedron's angles and of the golden
 angles.** If `a · arccos(-cTP) + c · arccos(1/3) + d · arccos(1/√5) + e · arccos((3 - √5)/√(3(10 - 2√5)))
 + f · arccos((τ + 1)/(√3 √(τ + 2)))` is a rational multiple of π, then `a = 0`. -/
 theorem cutOG_pentagon_angle_independent (a c d e f : ℚ)
@@ -712,7 +713,7 @@ open scoped RealInnerProductSpace TensorProduct Pointwise
 open Set Module MeasureTheory
 
 /-- **The volume of the OG.** The set `ogSet` has volume `32230080√5 − 25992000`; at the paper's scale (`ogSet` over
-342) the OG has volume `(1240√5 − 1000)/1539` ≈ 1.151861. -/
+342) the OG has volume `(1240√5 − 1000)/1539` ≈ 1.151868. -/
 theorem og_volume : volume ogSet = ENNReal.ofReal (32230080 * √5 - 25992000) ∧
     volume ((342 : ℝ)⁻¹ • ogSet) = ENNReal.ofReal ((1240 * √5 - 1000) / 1539) := by
   exact PacketsGen.og_volume

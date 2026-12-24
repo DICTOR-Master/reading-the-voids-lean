@@ -13,7 +13,8 @@ unchanged:
   adaptor minus a third of the OG's, and no dissection into pieces with rational angles exists), with the exact
   statements behind the paper's golden bricks and Golden Skin: twelve theorems, modules `Packets/Adaptor.lean`,
   `Packets/Voronoi.lean`, `Packets/BullHorns.lean`, `Packets/Theorem2.lean`;
-- the angles of the OG and of the cut OG are independent of π, of the Platonic angles and of the golden angles: two
+- the angles of the OG and of the cut OG are independent of π, of the angles arccos(1/3) and arccos(1/√5) of the tetrahedron and the dodecahedron and of the paper's two golden
+  angles: two
   theorems, module `Packets/OGIndependent.lean`. The paper gives numerical evidence for this (a search for integer
   relations); here it is proved;
 - the exact volumes of the OG, of the cell of the body-centred double network and of the Bull-horns OG adaptor (the
@@ -96,7 +97,8 @@ open solids `l +ᵥ P`, `l` in the lattice.
   so also for the densest lattice the paper finds numerically, whatever its exact basis.
 - `og_network_packing`: in the body-centred double network, at the scale of `ogSet`, the OGs sit at the sites
   `bullH · (i, j, k)`, `i`, `j`, `k` whole numbers all even or all odd (`bccSites`), `bullH = 76 + 76√5` (342 times
-  the paper's `a/2 = 4φ/9`); the OGs at different sites have disjoint interiors.
+  the paper's `a/2 = 4φ/9`); the OGs at different sites have disjoint interiors (stated for the site 0 and any other site;
+  the sites are closed under differences).
 - `bullHorns_dehn` (**Theorem 2, the Bull-horns OG adaptor**): the holes (`bccHoles`) are the other points
   `bullH · (i, j, k)`; `bullHorns` is the Voronoi cell of the hole `(bullH, 0, 0)` among all holes minus the open OGs;
   `dehnLocal bullHorns = -((1/3) • dehnSet ogSet)`, and it is not zero.
@@ -105,10 +107,16 @@ open solids `l +ᵥ P`, `l` in the lattice.
   of whose dihedral angles are rational multiples of π (the angle class `edgeAngle` of each piece is zero at every
   point). `brick_dehn_zero`: every similar copy of the
   prolate or oblate golden rhombohedron, of the cube or of the rhombic dodecahedron has Dehn invariant zero (the
-  Canon's values). So no finite set of such bricks fills an adaptor exactly, whatever share of its volume they fill.
+  Canon's values). So an adaptor of the OG or of the cut OG (the three theorems above) is no finite union of such
+  bricks with pairwise disjoint interiors, whatever share of its volume they fill: `no_zero_dissection` with
+  `brick_dehn_zero`, and with the fact that a similar copy of a convex polytope is one (`IsPoly.similarCopy`, library,
+  not compared).
 - `skin_dehn` (the Golden Skin, for every cluster): a finite cluster of convex polytopes of Dehn invariant zero, with
   pairwise disjoint interiors, that covers a convex polytope `P`, minus the open `P`, has invariant `-dehnSet P`.
-- `roomAdaptor_fills`: the lattice translates of the room adaptor, with the open solids, cover space.
+- `roomAdaptor_fills`: the lattice translates of the room adaptor, with the open solids, cover space. This is the
+  covering half only. That the parts do not overlap is not a separate statement: each translate of the adaptor lies in
+  the translate of the Voronoi cell, whose interiors are disjoint by `voronoi_lattice`, and by its definition contains
+  no point of an open solid.
 
 ### The angles
 
@@ -118,8 +126,12 @@ open solids `l +ᵥ P`, `l` in the lattice.
   hexagon rim); `arccos(1/3)` is the dihedral angle of the regular tetrahedron; `arccos(1/√5)` is π minus that of the
   dodecahedron; the fifth angle is the paper's δ (its cosine equals `(τ - 1)/(√3 √(τ + 2))`: `cB_eq_delta` in the
   library) and the sixth the paper's β, the angles of the golden pieces.
-- `cutOG_pentagon_angle_independent`: the same for the pentagon-edge angle `arccos(-cTP)` of the cut OG (the
-  hexagon-rim angle is common to the two solids).
+- `cutOG_pentagon_angle_independent`: the same for the pentagon-edge angle `arccos(-cTP)` of the cut OG alone, against
+  π and the last four angles (the hexagon-rim angle is common to the two solids and is in the first statement).
+  "Independent" means: no combination with rational coefficients that is a rational multiple of π has a nonzero
+  coefficient on these angles; the first statement has the OG's two angles together. The pentagon-edge angle is not
+  independent of the OG's kite–kite angle: `2 · arccos(−cTP) + arccos(1/√5) + arccos(−cKK)` is an odd multiple of π
+  (`tp_relation`, library, not compared); a joint statement for the cut OG's two angles is not compared.
 
 ### The volumes
 
@@ -127,7 +139,7 @@ The volume is Mathlib's Lebesgue measure `MeasureTheory.volume` on `R3 = Euclide
 sets themselves; the values are `ENNReal.ofReal` of the real numbers below.
 
 - `og_volume`: `volume ogSet = 32230080√5 − 25992000`, and at the paper's scale
-  `volume (342⁻¹ • ogSet) = (1240√5 − 1000)/1539` ≈ 1.151861.
+  `volume (342⁻¹ • ogSet) = (1240√5 − 1000)/1539` ≈ 1.151868.
 - `bcc_cell_volume`: the Voronoi cell of the hole `(bullH, 0, 0)` among all holes has volume `(4/3) bullH³`.
 - `bullHorns_volume` (**the volume of the Bull-horns OG adaptor**):
   `volume bullHorns = (4 bullH³ − (32230080√5 − 25992000))/3`, a third of the volume `4 bullH³` of the network per OG
@@ -151,7 +163,7 @@ and that there are three cells per OG is proved in the library (`sum_inter_OGs`,
 | Theorem 2, DICTO's Bull-horns OG adaptor in the body-centred double network | `bullHorns_dehn` (with `og_network_packing`) |
 | Theorem 2, "never zero"; no dissection into golden rhombohedra, cubes or pieces with rational angles | the `≠ 0` parts of the three theorems above; `no_zero_dissection`, `no_rational_dissection`, `brick_dehn_zero` |
 | Golden bricks never fill an adaptor; the Golden Skin | `no_zero_dissection` with `brick_dehn_zero`; `skin_dehn` |
-| The adaptor and the solids fill space | `roomAdaptor_fills` |
+| The adaptor and the solids fill space | `roomAdaptor_fills` (they cover space), with `voronoi_lattice` (the cells' interiors are disjoint) |
 | "Rebuilt from its definition (volume 0.111898)", DICTO's Bull-horns adaptor | `bullHorns_volume` (exact: `(18728 − 6296√5)/41553`), with `og_volume`, `bcc_cell_volume` |
 | "no [integer relation] between β, δ, π and any of the OG's angles … or the cut OG's pentagon edge" (numerical in the paper) | `og_angles_independent`, `cutOG_pentagon_angle_independent` (proved) |
 
@@ -263,7 +275,7 @@ OG, `2 · arccos(−cTP) + arccos(1/√5) + arccos(−cKK)` is an odd multiple o
 | `Packets/BullVol.lean` | the volumes of the OG, of the cell and of the Bull-horns OG adaptor |
 | `Packets/VolCert.lean` | the volume of a coded solid from a face-fan certificate |
 | `Packets/GenVol.lean` | generated certificates of the OG and of the cell (`scripts/gen_vol.py`, `scripts/gen_vol.tpl`) |
-| `Packets/Vol/` | three modules of the Lean development of DICTO's paper *The DICTO Hecatogdoecontahedron* (`VolCorner`, `VolTet`, `VolFan`: the tetrahedron and the face-fan volume theorem), proofs unchanged, imports reading `Packets.Vol` |
+| `Packets/Vol/` | three modules of the Lean development of DICTO's paper *The DICTO Hecatogdoecontahedron* (`VolCorner`, `VolTet`, `VolFan`: the tetrahedron and the face-fan volume theorem; its directory `DictoNesting/`, commit `5964ed46dd0e92d0465540df5479d48be4ae77af`), proofs unchanged, imports reading `Packets.Vol` |
 | `Packets/GenOG.lean`, `Packets/GenCutOG.lean` | generated solids and edge data |
 | `Packets/OGBase.lean`, `Packets/Exact.lean` | exact codes in ℤ[√d] and their evaluation |
 | `Packets/Canon/` | 26 modules of DICTO's Dehn Canon: 25 unchanged from its registered commit except that their imports read `Packets.Canon`, and `Dehn11Union.lean` from its version 2 (see below) |
@@ -307,7 +319,8 @@ proved by the method of J. H. Conway, C. Radin and L. Sadun (On angles whose squ
 rational, Discrete Comput. Geom. 22, 1999): numbers on the unit circle read at a prime, here a prime of ℚ(√5) above
 109. The face-fan volume theorem and the form
 of its certificate are those of the Lean development of DICTO's paper *The DICTO Hecatogdoecontahedron* (paper #34a,
-DICTO DOI: 10.5281/zenodo.23483440), where the same solid's volume is proved in another frame; Mathlib's `MeasureTheory.volume_sum_rpow_lt`, `Measure.addHaar_image_linearMap`, `Convex.addHaar_frontier`,
+DICTO DOI: 10.5281/zenodo.23483440), where the same solid's volume is proved in another frame and scale
+(`volume_o`: (1395√5 − 1125)/152, which is (9/4)³ times the value of `og_volume` at the paper's scale); Mathlib's `MeasureTheory.volume_sum_rpow_lt`, `Measure.addHaar_image_linearMap`, `Convex.addHaar_frontier`,
 `measure_iUnion₀` and `LinearIsometryEquiv.measurePreserving` carry the measure steps.
 Mathlib: `Zsqrtd` (the ring ℤ[√5] and its maps), `ZMod`, `Complex.exp_eq_one_iff`, `irrational_sqrt_natCast_iff`,
 `Metric.finite_isBounded_inter_isClosed`.

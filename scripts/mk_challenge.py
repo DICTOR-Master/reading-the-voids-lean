@@ -207,8 +207,8 @@ the hole `(bullH, 0, 0)` among all holes minus the open OGs.
     all of whose dihedral angles are rational multiples of π (angle class `edgeAngle` zero at every point). `brick_dehn_zero`: every similar
     copy of the prolate or oblate golden rhombohedron (`goldProlateSet`, `goldOblateSet`), of the cube (`cubeSet 1`)
     or of the rhombic dodecahedron (`rdSet 1`) has Dehn invariant zero.
-16. `skin_dehn` (the Golden Skin, for every cluster): a finite cluster of convex polytopes of Dehn invariant zero
-    that covers a convex polytope `P`, minus the open `P`, has invariant `-dehnSet P`.
+16. `skin_dehn` (the Golden Skin, for every cluster): a finite cluster of convex polytopes of Dehn invariant zero,
+    with pairwise disjoint interiors, that covers a convex polytope `P`, minus the open `P`, has invariant `-dehnSet P`.
 17. `roomAdaptor_fills`: the lattice translates of the room adaptor, with the open solids, cover space.
 
 The angles (the paper gives numerical evidence; here it is proved).
@@ -221,7 +221,7 @@ The angles (the paper gives numerical evidence; here it is proved).
 
 The volumes (Mathlib's Lebesgue measure `MeasureTheory.volume` of the sets themselves).
 20. `og_volume`: `ogSet` has volume `32230080√5 - 25992000`; at the paper's scale (`ogSet` over 342) the OG has volume
-    `(1240√5 - 1000)/1539` ≈ 1.151861.
+    `(1240√5 - 1000)/1539` ≈ 1.151868.
 21. `bcc_cell_volume`: the Voronoi cell of the hole `(bullH, 0, 0)` among all holes has volume `(4/3) bullH³`, a
     third of the volume `4 bullH³` of the body-centred double network per OG.
 22. `bullHorns_volume` (**the volume of the Bull-horns OG adaptor**): `(4 bullH³ - vol OG)/3`; at the paper's scale

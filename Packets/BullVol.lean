@@ -3,7 +3,7 @@ Lean companion of DICTO's paper "Reading the Voids": **the exact volumes** of th
 adaptor, as Lebesgue measures of the sets of this entry.
 
 * `og_volume`: `ogSet` has volume `32230080√5 − 25992000`; at the paper's scale (`ogSet` over 342) the OG has volume
-  `(1240√5 − 1000)/1539` ≈ 1.151861.
+  `(1240√5 − 1000)/1539` ≈ 1.151868.
 * `bcc_cell_volume`: the Voronoi cell of the hole `(bullH, 0, 0)` among all holes has volume `(4/3) bullH³`, a third
   of the volume `4 bullH³` of the network per OG.
 * `bullHorns_volume`: the adaptor has volume `(4 bullH³ − vol OG)/3`; at the paper's scale
@@ -52,7 +52,7 @@ lemma og_vol_nonneg : (0 : ℝ) ≤ 32230080 * √5 - 25992000 := by
   linarith [sqrt5_bounds.1]
 
 /-- **The volume of the OG.** The set `ogSet` has volume `32230080√5 − 25992000`; at the paper's scale (`ogSet` over
-342) the OG has volume `(1240√5 − 1000)/1539` ≈ 1.151861. -/
+342) the OG has volume `(1240√5 − 1000)/1539` ≈ 1.151868. -/
 theorem og_volume : volume ogSet = ENNReal.ofReal (32230080 * √5 - 25992000) ∧
     volume ((342 : ℝ)⁻¹ • ogSet) = ENNReal.ofReal ((1240 * √5 - 1000) / 1539) := by
   refine ⟨og_volume_frame, ?_⟩

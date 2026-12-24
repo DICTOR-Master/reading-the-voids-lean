@@ -54,7 +54,8 @@ project:
     zero, in particular of polytopes all of whose dihedral angles are
     rational multiples of pi; the similar copies of the two golden
     rhombohedra, of the cube and of the rhombic dodecahedron are such
-    pieces. A cluster of such pieces covering a convex polytope P, minus
+    pieces. A finite cluster of convex polytopes of invariant zero, with
+    pairwise disjoint interiors, that covers a convex polytope P, minus
     the open P, has invariant minus that of P (the Golden Skin). Finally
     (two statements) the two angles of the OG, and the pentagon-edge angle
     of the cut OG, are independent over the rationals of pi, of the angles
@@ -194,8 +195,8 @@ related_formalizations:
       edgeAngle, dehnSet, R3, IsSimilarCopy, cubeN, cubeSet, crZ, crN, the
       golden rhombohedra, rdSet, ltcone, invSpace, thetaLoc, edgeAngleLoc,
       dehnLocal) unchanged; it adds the OG, the
-      cut OG, their invariants and their edges, the Voronoi cells of
-      lattices, the adaptors and the independence of the angles.
+      cut OG, their invariants and their edges, the Voronoi cells of lattices, the adaptors, the independence of the
+      angles and the volumes.
   - id: "https://github.com/DICTOR-Master/dehn-packets-lean"
     relationship: "other"
     note: >-
@@ -205,6 +206,22 @@ related_formalizations:
       module Packets/Exact.lean (codes in Z[sqrt d] checked by decide
       +kernel). Its solids, tilings and theorems are not used here, and this
       entry's solids (the OG and the cut OG) and theorems are not in it.
+  - id: "doi:10.5281/zenodo.23483440"
+    relationship: "other"
+    note: >-
+      The Lean development of DICTO's paper The DICTO Hecatogdoecontahedron
+      (paper #34a), commit 5964ed46dd0e92d0465540df5479d48be4ae77af. Shared:
+      its three modules VolCorner, VolTet and VolFan (the volume of a
+      tetrahedron and the face-fan volume theorem volume_polyP), included
+      under Packets/Vol with the proofs unchanged. Its theorem volume_o is
+      the volume of the same solid, the paper's O, in that paper's frame
+      and scale: (1395 sqrt 5 - 1125)/152, which is (9/4)^3 times
+      og_volume's value at the scale of paper #96; that the two sets are
+      similar is not a Lean statement. New here: the volume of ogSet, the
+      solution set of this entry's 80 inequalities, by a certificate
+      checker on codes in Z[sqrt 5] (Packets/VolCert.lean), the volume of
+      the cell of the network and the volume of the Bull-horns OG adaptor.
+      Its other solids and theorems are not used here.
 
 status:
   scope: >-
@@ -477,6 +494,7 @@ alignment:
       lean: "ReadingTheVoids.roomAdaptor_fills"
       module: "Challenge"
       status: "proved"
+      note: "The covering: the union is all of space. Disjointness of the cells' interiors is in voronoi_lattice."
     - source: "#96, the OG's angles against the golden angles (numerical evidence in the paper)"
       lean: "ReadingTheVoids.og_angles_independent"
       module: "Challenge"
