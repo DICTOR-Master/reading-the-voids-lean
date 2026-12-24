@@ -1,10 +1,11 @@
-# Reading the Voids, Theorems 1 and 2: the OG and the cut OG have nonzero Dehn invariants, their adaptors carry minus that invariant, or a third of it, and their angles are independent of the golden angles (Lean 4 + Mathlib)
+# Reading the Voids, Theorems 1 and 2: the OG and the cut OG have nonzero Dehn invariants, their adaptors carry minus that invariant, or a third of it, and their angles are independent of the golden angles; the exact volumes of the OG and of the Bull-horns adaptor (Lean 4 + Mathlib)
 
 A Lean 4 / Mathlib formalisation of **Theorems 1 and 2 of DICTO's paper *Reading the Voids: Spherical Waves, Harmonics
 and Golden Bricks in the Gaps of a Packing*** (paper #96, Zenodo, version 4, DICTO DOI: 10.5281/zenodo.25417664), and a
-proof of the independence of the angles for which the paper gives numerical evidence.
+proof of the independence of the angles for which the paper gives numerical evidence, and the exact volumes of the OG
+and of DICTO's Bull-horns OG adaptor as Lebesgue measures.
 
-Version 2 adds twenty theorems to the eight of version 1 (registered as PALOMAR-2026-12-21-000041), which are
+Version 2 adds twenty-three theorems to the eight of version 1 (registered as PALOMAR-2026-12-21-000041), which are
 unchanged:
 - the rest of Theorem 1 (the paper: "they share their 120 hexagon-rim edges, and the obstruction lives only on the
   edges"): six theorems, module `Packets/OGEdges.lean`;
@@ -14,7 +15,10 @@ unchanged:
   `Packets/Voronoi.lean`, `Packets/BullHorns.lean`, `Packets/Theorem2.lean`;
 - the angles of the OG and of the cut OG are independent of π, of the Platonic angles and of the golden angles: two
   theorems, module `Packets/OGIndependent.lean`. The paper gives numerical evidence for this (a search for integer
-  relations); here it is proved.
+  relations); here it is proved;
+- the exact volumes of the OG, of the cell of the body-centred double network and of the Bull-horns OG adaptor (the
+  paper's 0.111898 is `(18728 − 6296√5)/41553`): three theorems, modules `Packets/BullVol.lean`,
+  `Packets/VolCert.lean`, `Packets/GenVol.lean`, `Packets/Vol/`.
 
 Author and maintainer: DICTO. The Lean code was written with Claude (Anthropic); see `formalization.yaml`, section
 `automation`.
@@ -117,6 +121,23 @@ open solids `l +ᵥ P`, `l` in the lattice.
 - `cutOG_pentagon_angle_independent`: the same for the pentagon-edge angle `arccos(-cTP)` of the cut OG (the
   hexagon-rim angle is common to the two solids).
 
+### The volumes
+
+The volume is Mathlib's Lebesgue measure `MeasureTheory.volume` on `R3 = EuclideanSpace ℝ (Fin 3)`, applied to the
+sets themselves; the values are `ENNReal.ofReal` of the real numbers below.
+
+- `og_volume`: `volume ogSet = 32230080√5 − 25992000`, and at the paper's scale
+  `volume (342⁻¹ • ogSet) = (1240√5 − 1000)/1539` ≈ 1.151861.
+- `bcc_cell_volume`: the Voronoi cell of the hole `(bullH, 0, 0)` among all holes has volume `(4/3) bullH³`.
+- `bullHorns_volume` (**the volume of the Bull-horns OG adaptor**):
+  `volume bullHorns = (4 bullH³ − (32230080√5 − 25992000))/3`, a third of the volume `4 bullH³` of the network per OG
+  less the volume of the OG, and at the paper's scale `volume (342⁻¹ • bullHorns) = (18728 − 6296√5)/41553` ≈ 0.111898,
+  the value the paper gives in decimals.
+
+The paper's share of space filled by the OGs in this network, 77.4%, is the quotient of the volume of the OG by
+`4 bullH³`, three times the cell of `bcc_cell_volume` (0.77433…); the quotient is not a separate compared statement,
+and that there are three cells per OG is proved in the library (`sum_inter_OGs`, `hole_decomp`), not compared.
+
 ## Correspondence with the paper
 
 | Paper #96 | Lean (`Challenge.lean`, namespace `ReadingTheVoids`) |
@@ -131,6 +152,7 @@ open solids `l +ᵥ P`, `l` in the lattice.
 | Theorem 2, "never zero"; no dissection into golden rhombohedra, cubes or pieces with rational angles | the `≠ 0` parts of the three theorems above; `no_zero_dissection`, `no_rational_dissection`, `brick_dehn_zero` |
 | Golden bricks never fill an adaptor; the Golden Skin | `no_zero_dissection` with `brick_dehn_zero`; `skin_dehn` |
 | The adaptor and the solids fill space | `roomAdaptor_fills` |
+| "Rebuilt from its definition (volume 0.111898)", DICTO's Bull-horns adaptor | `bullHorns_volume` (exact: `(18728 − 6296√5)/41553`), with `og_volume`, `bcc_cell_volume` |
 | "no [integer relation] between β, δ, π and any of the OG's angles … or the cut OG's pentagon edge" (numerical in the paper) | `og_angles_independent`, `cutOG_pentagon_angle_independent` (proved) |
 
 What stays numerical in the paper, and why (not formalised):
@@ -141,11 +163,11 @@ What stays numerical in the paper, and why (not formalised):
 - The shares of volume filled by golden bricks, the numbers of bricks, and the thickness of the Golden Skin at each
   size: outputs of a greedy growth with floating-point overlap tests, which depend on the run. The exact statements
   behind them are proved: the fill is never complete and the skin carries minus the solid's invariant.
-- The volumes (the Bull-horns adaptor, (18728 − 6296√5)/41553 at the paper's scale; the Void Keeper; the densities).
-  The first has an exact form: a third of four times `bullH³` minus the volume of the OG. It is not formalised here:
-  it needs the exact volume of the OG as a Lean measure on this entry's solution set (proved for the same solid, in
-  another coordinate type, in DICTO's entry on the Hecatogdoecontahedron) and the volume of a Voronoi cell minus six
-  overlapping solids.
+- The volume of the DICTO Void Keeper (0.326555) and the densities 0.776244 and 77.6% / 22.4% of the cut-OG packing:
+  floating-point values for the lattice found by numerical optimisation, which has no exact basis; the paper lists the
+  exact form of the Void Keeper as open. No exact value is given here.
+- The OG density 0.5633 on the scaled golden rhombohedral lattice of the Golden Skin: a decimal in the paper, whose
+  text does not give the scale of the lattice exactly; not formalised.
 
 ## Proof account
 
@@ -198,6 +220,23 @@ holes are the translates by the sites of three holes, so the three adaptors toge
 rotation `(x, y, z) ↦ (z, x, y)` keeps the OG (`rot3_og`, on the face codes), the sites and the holes and carries
 each adaptor to the next, and rigid motions keep `dehnLocal` (`dehnLocal_image`).
 
+`Packets/BullVol.lean` proves the volumes. A solid `sol n b` with codes in ℤ[√5], the origin inside, and a face-fan
+certificate (`ZFan`, `Packets/VolCert.lean`: the corners of each face in order, the face across each edge with a
+multiplier, orientation and convexity of each fan) is the union of the tetrahedra spanned by the origin and the fan
+triangles of its faces, which meet only in planes; so its volume is a sixth of the sum of the fan determinants
+(`volume_sol_of_zfan`, from `DictoNesting.volume_polyP` in `Packets/Vol/VolFan.lean`, the theorem of the Lean
+development of DICTO's paper *The DICTO Hecatogdoecontahedron*, carried from `Fin 3 → ℝ` to `R3` by Mathlib's `PiLp.volume_preserving_ofLp`; the
+tetrahedron's volume `|det|/6` comes from Mathlib's volume of the ball of the sum norm). The certificates of the OG
+(80 faces, 102 corners, the codes of `Packets/GenOG.lean`) and of the cell of the network (12 faces, 10 corners) are
+generated by `scripts/gen_vol.py` into `Packets/GenVol.lean` and checked by `decide +kernel`. For the adaptor: the
+cells of the holes are the translates by the sites of three cells; they cover space, and two different cells, being
+convex with disjoint interiors, meet in a set of volume zero (Mathlib's `Convex.addHaar_frontier`). So the volume of
+the open OG is the sum over all cells of the volume of its part in the cell (`tiling_sum`); moving each part back by
+its site, this is the sum over the three cells of the volume of the open OGs of the network in the cell
+(`sum_inter_OGs`; the OGs do not overlap, `og_bcc_packing`). The rotation `(x, y, z) ↦ (z, x, y)` keeps volumes and
+the network and carries each cell to the next, so the open OGs fill `vol OG / 3` of each cell, and the adaptor has
+the volume of the cell less that. No list of the OGs that meet the cell is needed.
+
 `Packets/OGIndependent.lean` proves the independence of the angles with `E θ = exp(iθ)`. After clearing denominators
 a relation is a product of whole powers of `E(N1)`, `E(2 N2)`, `E(T)`, `E(A)`, `E(2δ)`, `E(2β)` equal to 1. These
 numbers are exact: `E(N1)`, `E(A)`, `E(2δ)`, `E(2β)` lie in ℚ(√5)(i), `E(2 N2)` in ℚ(√5)(√3 i), `E(T)` in ℚ(√2 i). Since
@@ -211,7 +250,7 @@ OG, `2 · arccos(−cTP) + arccos(1/√5) + arccos(−cKK)` is an odd multiple o
 
 | file | content |
 |---|---|
-| `Challenge.lean` | the definitions and the twenty-eight statements, every proof `sorry`; imports only Mathlib |
+| `Challenge.lean` | the definitions and the thirty-one statements, every proof `sorry`; imports only Mathlib |
 | `Solution.lean` | the same text, each proof taken from the library |
 | `Packets/OGDehn.lean` | the exact invariants and Theorem 1 |
 | `Packets/OGEdges.lean` | the shared hexagon-rim edges (all of them) and the obstruction on the edges |
@@ -221,6 +260,10 @@ OG, `2 · arccos(−cTP) + arccos(1/√5) + arccos(−cKK)` is an odd multiple o
 | `Packets/BullHorns.lean` | the body-centred double network and Theorem 2 for the Bull-horns OG adaptor |
 | `Packets/Theorem2.lean` | Theorem 2 for the OG and the cut OG, no dissection, the bricks, the skin |
 | `Packets/OGIndependent.lean` | the independence of the angles |
+| `Packets/BullVol.lean` | the volumes of the OG, of the cell and of the Bull-horns OG adaptor |
+| `Packets/VolCert.lean` | the volume of a coded solid from a face-fan certificate |
+| `Packets/GenVol.lean` | generated certificates of the OG and of the cell (`scripts/gen_vol.py`, `scripts/gen_vol.tpl`) |
+| `Packets/Vol/` | three modules of the Lean development of DICTO's paper *The DICTO Hecatogdoecontahedron* (`VolCorner`, `VolTet`, `VolFan`: the tetrahedron and the face-fan volume theorem), proofs unchanged, imports reading `Packets.Vol` |
 | `Packets/GenOG.lean`, `Packets/GenCutOG.lean` | generated solids and edge data |
 | `Packets/OGBase.lean`, `Packets/Exact.lean` | exact codes in ℤ[√d] and their evaluation |
 | `Packets/Canon/` | 26 modules of DICTO's Dehn Canon: 25 unchanged from its registered commit except that their imports read `Packets.Canon`, and `Dehn11Union.lean` from its version 2 (see below) |
@@ -235,7 +278,7 @@ without its two edge-sum theorems, which need a further Canon module. The same 2
 `Packets/Exact.lean` are in DICTO's entry *Dehn Packets* (https://github.com/DICTOR-Master/dehn-packets-lean, Palomar
 PALOMAR-2026-11-26-000007).
 
-Toolchain `leanprover/lean4:v4.35.0-rc2`, Mathlib `v4.35.0-rc2`. The twenty-eight theorems depend only on the axioms `propext`,
+Toolchain `leanprover/lean4:v4.35.0-rc2`, Mathlib `v4.35.0-rc2`. The thirty-one theorems depend only on the axioms `propext`,
 `Classical.choice` and `Quot.sound`. Neither `sorry` (outside `Challenge.lean`) nor `native_decide` is used. Every Lean
 file uses the module system.
 
@@ -262,7 +305,11 @@ DICTO's. Voronoi cells are G. Voronoi's (J. reine angew. Math. 134, 1908). That 
 additive over dissections is classical (H. Hadwiger); it is used through the Canon. The independence of the angles is
 proved by the method of J. H. Conway, C. Radin and L. Sadun (On angles whose squared trigonometric functions are
 rational, Discrete Comput. Geom. 22, 1999): numbers on the unit circle read at a prime, here a prime of ℚ(√5) above
-109. Mathlib: `Zsqrtd` (the ring ℤ[√5] and its maps), `ZMod`, `Complex.exp_eq_one_iff`, `irrational_sqrt_natCast_iff`,
+109. The face-fan volume theorem and the form
+of its certificate are those of the Lean development of DICTO's paper *The DICTO Hecatogdoecontahedron* (paper #34a,
+DICTO DOI: 10.5281/zenodo.23483440), where the same solid's volume is proved in another frame; Mathlib's `MeasureTheory.volume_sum_rpow_lt`, `Measure.addHaar_image_linearMap`, `Convex.addHaar_frontier`,
+`measure_iUnion₀` and `LinearIsometryEquiv.measurePreserving` carry the measure steps.
+Mathlib: `Zsqrtd` (the ring ℤ[√5] and its maps), `ZMod`, `Complex.exp_eq_one_iff`, `irrational_sqrt_natCast_iff`,
 `Metric.finite_isBounded_inter_isClosed`.
 
 ## Papers
@@ -270,6 +317,7 @@ rational, Discrete Comput. Geom. 22, 1999): numbers on the unit circle read at a
 - DICTO, *Reading the Voids: Spherical Waves, Harmonics and Golden Bricks in the Gaps of a Packing* (paper #96), Zenodo,
   version 4, DICTO DOI: 10.5281/zenodo.25417664.
 - DICTO, *The Dehn Canon: Hilbert's Third Problem, Machine-Checked*, Zenodo, DICTO DOI: 10.5281/zenodo.24383552.
+- DICTO, *The DICTO Hecatogdoecontahedron* (paper #34a), Zenodo, version 2, DICTO DOI: 10.5281/zenodo.23483440.
 
 ## Licence
 

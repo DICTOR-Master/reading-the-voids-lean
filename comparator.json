@@ -29,7 +29,10 @@
     "ReadingTheVoids.roomAdaptor_fills",
     "ReadingTheVoids.og_angles_independent",
     "ReadingTheVoids.cutOG_pentagon_angle_independent",
-    "ReadingTheVoids.bullHorns_dehn"
+    "ReadingTheVoids.bullHorns_dehn",
+    "ReadingTheVoids.og_volume",
+    "ReadingTheVoids.bcc_cell_volume",
+    "ReadingTheVoids.bullHorns_volume"
   ],
   "definition_names": [],
   "permitted_axioms": [

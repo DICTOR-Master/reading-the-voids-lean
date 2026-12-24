@@ -3,7 +3,7 @@
 version: "v0.4"
 
 project:
-  name: "Reading the Voids, Theorems 1 and 2: the OG and the cut OG have nonzero Dehn invariants, their adaptors carry minus that invariant, or a third of it, and their angles are independent of the golden angles"
+  name: "Reading the Voids, Theorems 1 and 2: the OG and the cut OG have nonzero Dehn invariants, their adaptors carry minus that invariant, or a third of it, and their angles are independent of the golden angles; the exact volumes of the OG and of the Bull-horns adaptor"
   description: >-
     DICTO's paper "Reading the Voids" (paper #96) proves, as its Theorem 1,
     that DICTO's Ogdoecontahedron (the OG) and the cut OG have nonzero Dehn
@@ -61,7 +61,13 @@ project:
     arccos(1/3) and arccos(1/sqrt 5) and of the two angles of the golden
     pieces; the paper gives numerical evidence for this, and here it is
     proved by reading numbers on the unit circle at a prime of Q(sqrt 5)
-    above 109, the method of Conway, Radin and Sadun.
+    above 109, the method of Conway, Radin and Sadun. Three further
+    statements give exact volumes as Lebesgue measures of the sets
+    themselves: the OG has volume (1240 sqrt 5 - 1000)/1539 at the paper's
+    scale; the Voronoi cell of a hole of the body-centred double network
+    has a third of the network's volume per OG; and DICTO's Bull-horns OG
+    adaptor has that volume less a third of the OG's,
+    (18728 - 6296 sqrt 5)/41553 at the paper's scale, the paper's 0.111898.
   authors:
     - name: "DICTO"
       orcid: "0009-0001-2620-2036"
@@ -100,8 +106,11 @@ sources:
       dissection). The paper's numerical evidence on the angles is replaced
       by og_angles_independent and cutOG_pentagon_angle_independent. The
       OG, the body-centred double network, the Bull-horns adaptor and their
-      names are DICTO's. Not formalised: the numerical parts of the paper
-      (wave fields, the densest lattice, shares of volume filled, volumes).
+      names are DICTO's. The paper's volume of the Bull-horns adaptor
+      (0.111898) is bullHorns_volume, exact, with og_volume and
+      bcc_cell_volume. Not formalised: the numerical parts of the paper
+      (wave fields, the densest lattice and the volume of its room adaptor,
+      shares of volume filled).
     license: "CC-BY-SA-4.0"
     author_endorsement: "participated"
   - title: "Ueber den Rauminhalt"
@@ -152,6 +161,24 @@ sources:
     relationship: "background"
     note: "Cited only. Voronoi cells of a lattice."
     author_endorsement: "n/a"
+  - title: "The DICTO Hecatogdoecontahedron"
+    authors:
+      - name: "DICTO"
+        orcid: "0009-0001-2620-2036"
+        github: "DICTOR-Master"
+    id: "doi:10.5281/zenodo.23483440"
+    type: "paper"
+    location: "Zenodo, paper #34a, version 2"
+    relationship: "background"
+    note: >-
+      The same solid (its O) and its volume in another frame. The face-fan
+      volume theorem of its Lean development (the volume of a tetrahedron
+      and of a convex solid from its face fans; three modules, included
+      under Packets/Vol with the proofs unchanged) is used here; the
+      certificate checker on this entry's codes in Z[sqrt 5]
+      (Packets/VolCert.lean) and the certificates for ogSet and for the
+      cell of the network are this entry's own.
+    author_endorsement: "participated"
 
 related_formalizations:
   - id: "https://github.com/DICTOR-Master/dehn-canon-lean/blob/9ea20f6dfd64fc3f10f64b1fb59a754a77e5cf57/Challenge.lean"
@@ -181,7 +208,7 @@ related_formalizations:
 
 status:
   scope: >-
-    Formalised (Challenge, twenty-eight theorems): og_dehn and cutOG_dehn (the
+    Formalised (Challenge, thirty-one theorems): og_dehn and cutOG_dehn (the
     exact Dehn invariants of the OG and the cut OG, two edge terms each);
     og_dehn_ne_zero and cutOG_dehn_ne_zero (Theorem 1);
     og_similarCopy_dehn_ne_zero and cutOG_similarCopy_dehn_ne_zero (every
@@ -200,16 +227,21 @@ status:
     brick_dehn_zero, skin_dehn, roomAdaptor_fills (Theorem 2 and the exact
     statements behind the golden bricks and the Golden Skin);
     og_angles_independent and cutOG_pentagon_angle_independent (the
-    independence of the angles). Not formalised: the numerical parts of the
+    independence of the angles); og_volume, bcc_cell_volume and
+    bullHorns_volume (the exact volumes of the OG, of the cell of a hole of
+    the body-centred double network and of the Bull-horns OG adaptor, as
+    Lebesgue measures). Not formalised: the numerical parts of the
     paper: the wave fields, harmonics and counts of critical points
     (readings of functions sampled on a grid); the densest lattice packing
     of the cut OG (found by numerical optimisation, no exact basis; Theorem
     2 is proved for every lattice); the shares of volume filled by golden
     bricks and the thickness of the Golden Skin (outputs of a greedy growth
-    with floating-point tests); the volumes (the Bull-horns adaptor's has
-    an exact form, which needs the exact volume of the OG as a Lean measure
-    on this entry's solution set and the volume of a Voronoi cell minus
-    overlapping solids). The paper's statement that the Dehn invariants of
+    with floating-point tests); the volume of the Void Keeper and the
+    densities of the cut-OG packing (floating-point values for a lattice
+    with no exact basis; the paper lists the exact form of the Void Keeper
+    as open); the OG density on the golden rhombohedral lattice of the
+    Golden Skin (a decimal in the paper, the scale of the lattice not given
+    exactly). The paper's statement that the Dehn invariants of
     the golden pieces lie in the span of its two golden angles and pi.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -223,7 +255,8 @@ automation:
       tool_setup: >-
         A Claude Code agent wrote the definitions, the statements and the
         proofs, the exact Q(sqrt 5) generator of the solids' edge data (plain
-        Python, scripts/gen_og.py) and the generator of the Challenge from the
+        Python, scripts/gen_og.py), the generator of the volume certificates
+        (scripts/gen_vol.py) and the generator of the Challenge from the
         Lean sources (scripts/mk_challenge.py), and ran the Lake builds and
         the comparator against Mathlib v4.35.0-rc2 on a Linux compute machine.
       cost:
@@ -302,7 +335,15 @@ fidelity:
     arccos(1/3), arccos(1/sqrt 5) and the two golden angles; the fifth angle
     is written arccos((3 - sqrt 5)/sqrt(3(10 - 2 sqrt 5))), whose cosine
     equals that of the paper's delta (cB_eq_delta in the library, not
-    compared).
+    compared). (11) The volumes are Mathlib's Lebesgue measure
+    (MeasureTheory.volume on EuclideanSpace R (Fin 3)) of the sets
+    themselves, with values ENNReal.ofReal of a real number; each of
+    og_volume and bullHorns_volume gives the volume at the scale of ogSet
+    and at the paper's scale (the set times 1/342). The paper gives the
+    adaptor's volume in decimals (0.111898); the statement is the exact
+    number (18728 - 6296 sqrt 5)/41553. The paper's share of space filled by
+    the OGs, 77.4 per cent, is the quotient of og_volume by 4 bullH^3 (three
+    times bcc_cell_volume) and is not a separate statement.
 
 review:
   status: "self-assessed"
@@ -315,8 +356,10 @@ review:
     PacketsGen become ReadingTheVoids); the Solution is the Challenge word
     for word with each proof taken from the library, and a script checks
     this. The solids' edge data were generated by an exact script and are
-    rechecked in Lean. The comparator was run locally with Lean's kernel,
-    NanoDa and con-ron.
+    rechecked in Lean. For this commit the library, Challenge and Solution
+    were built and #print axioms was run on the three new theorems; the
+    comparator with Lean's kernel, NanoDa and con-ron is to be confirmed by
+    the official gate.
 
 alignment:
   namespace: "ReadingTheVoids"
@@ -443,9 +486,25 @@ alignment:
       lean: "ReadingTheVoids.cutOG_pentagon_angle_independent"
       module: "Challenge"
       status: "proved"
+    - source: "#96, section 5: DICTO's Bull-horns adaptor, rebuilt from its definition (volume 0.111898)"
+      lean: "ReadingTheVoids.bullHorns_volume"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact: (4 bullH^3 - vol OG)/3 at the scale of ogSet, (18728 - 6296 sqrt 5)/41553 at the paper's scale."
+    - source: "#96, the volume of the OG (used for the adaptor's volume and the 77.4 per cent of the network)"
+      lean: "ReadingTheVoids.og_volume"
+      module: "Challenge"
+      status: "proved"
+      note: "(1240 sqrt 5 - 1000)/1539 at the paper's scale; the paper does not print this number."
+    - source: "#96, the body-centred double network: three adaptors per OG"
+      lean: "ReadingTheVoids.bcc_cell_volume"
+      module: "Challenge"
+      status: "proved"
+      note: "The cell of a hole has volume (4/3) bullH^3, a third of the network's volume 4 bullH^3 per OG."
 
 acknowledgements: >-
-  Mathlib (inner product spaces, measure theory, exposed sets of convex analysis,
+  Mathlib (inner product spaces, measure theory, the volume of the ball of the sum norm,
+  Haar measure under linear maps, the null frontier of a convex set, exposed sets of convex analysis,
   Real.isIntegral_two_mul_cos_rat_mul_pi, Zsqrtd, ZMod, the complex
   exponential) and the
   Lean FRO toolchain; the Palomar template. M. Dehn (1901), whose invariant

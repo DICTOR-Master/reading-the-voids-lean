@@ -5,7 +5,7 @@ public import Mathlib
 @[expose] public section
 
 /-!
-# Reading the Voids, Theorems 1 and 2: the OG and the cut OG have nonzero Dehn invariants, their adaptors carry minus that invariant, or a third of it, and their angles are independent of the golden angles
+# Reading the Voids, Theorems 1 and 2: the OG and the cut OG have nonzero Dehn invariants, their adaptors carry minus that invariant, or a third of it, and their angles are independent of the golden angles; the exact volumes of the OG and of the Bull-horns adaptor
 
 **Informal statement.** The Dehn invariant `dehnSet P` is defined from the set `P` alone, in `ℝ ⊗[ℚ] (ℝ / ℚπ)`, as in
 DICTO's *The Dehn Canon*: at a point `x` of `P` the directions that stay in `P` form a cone (`tcone`); where the
@@ -77,6 +77,14 @@ The angles (the paper gives numerical evidence; here it is proved).
     π, of the tetrahedron's angle `arccos(1/3)`, of `arccos(1/√5)` (π minus the dodecahedron's angle) and of the
     paper's golden angles δ (the fifth angle; its cosine equals `(τ - 1)/(√3 √(τ + 2))`) and β (the sixth).
 19. `cutOG_pentagon_angle_independent`: the same for the pentagon-edge angle `arccos(-cTP)` of the cut OG.
+
+The volumes (Mathlib's Lebesgue measure `MeasureTheory.volume` of the sets themselves).
+20. `og_volume`: `ogSet` has volume `32230080√5 - 25992000`; at the paper's scale (`ogSet` over 342) the OG has volume
+    `(1240√5 - 1000)/1539` ≈ 1.151861.
+21. `bcc_cell_volume`: the Voronoi cell of the hole `(bullH, 0, 0)` among all holes has volume `(4/3) bullH³`, a
+    third of the volume `4 bullH³` of the body-centred double network per OG.
+22. `bullHorns_volume` (**the volume of the Bull-horns OG adaptor**): `(4 bullH³ - vol OG)/3`; at the paper's scale
+    `(18728 - 6296√5)/41553` ≈ 0.111898, the paper's value.
 
 **Sources.** DICTO, *Reading the Voids: Spherical Waves, Harmonics and Golden Bricks in the Gaps of a Packing*
 (paper #96), Zenodo, version 4, doi:10.5281/zenodo.25417664: Theorems 1 and 2 and their statements in the abstract.
@@ -684,6 +692,31 @@ open Set Module MeasureTheory
 Dehn invariant of the OG, and it is not zero. -/
 theorem bullHorns_dehn :
     dehnLocal bullHorns = -((1 / 3 : ℚ) • dehnSet ogSet) ∧ dehnLocal bullHorns ≠ 0 := by
+  sorry
+
+end
+
+-- from BullVol.lean
+section
+open scoped RealInnerProductSpace TensorProduct Pointwise
+open Set Module MeasureTheory
+
+/-- **The volume of the OG.** The set `ogSet` has volume `32230080√5 − 25992000`; at the paper's scale (`ogSet` over
+342) the OG has volume `(1240√5 − 1000)/1539` ≈ 1.151861. -/
+theorem og_volume : volume ogSet = ENNReal.ofReal (32230080 * √5 - 25992000) ∧
+    volume ((342 : ℝ)⁻¹ • ogSet) = ENNReal.ofReal ((1240 * √5 - 1000) / 1539) := by
+  sorry
+
+/-- **The volume of the cell.** The Voronoi cell of the hole `(bullH, 0, 0)` among all holes of the body-centred
+double network has volume `(4/3) bullH³`: three cells per OG, in a network of volume `4 bullH³` per OG. -/
+theorem bcc_cell_volume : volume (voronoi bccHoles !₂[bullH, 0, 0]) = ENNReal.ofReal (4 / 3 * bullH ^ 3) := by
+  sorry
+
+/-- **The volume of DICTO's Bull-horns OG adaptor.** A third of the volume `4 bullH³` of the network per OG less
+the volume of the OG; at the paper's scale (the set over 342) `(18728 − 6296√5)/41553` ≈ 0.111898. -/
+theorem bullHorns_volume :
+    volume bullHorns = ENNReal.ofReal ((4 * bullH ^ 3 - (32230080 * √5 - 25992000)) / 3) ∧
+    volume ((342 : ℝ)⁻¹ • bullHorns) = ENNReal.ofReal ((18728 - 6296 * √5) / 41553) := by
   sorry
 
 end

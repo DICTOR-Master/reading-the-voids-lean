@@ -125,10 +125,28 @@ THEOREM_FILES = [
   rw [e4]
   exact PacketsGen.bullHorns_dehn"""),
     ]),
+    ("BullVol.lean", "open scoped RealInnerProductSpace TensorProduct Pointwise\nopen Set Module MeasureTheory", [
+    ("og_volume", "PacketsGen.og_volume"),
+    ("bcc_cell_volume", """PROOF
+  have e1 : voronoi bccHoles !₂[bullH, 0, 0] =
+      PacketsGen.voronoi PacketsGen.bccHoles !₂[PacketsGen.bullH, 0, 0] := rfl
+  rw [e1]
+  exact PacketsGen.bcc_cell_volume"""),
+    ("bullHorns_volume", """PROOF
+  have e1 : voronoi bccHoles !₂[bullH, 0, 0] =
+      PacketsGen.voronoi PacketsGen.bccHoles !₂[PacketsGen.bullH, 0, 0] := rfl
+  have e2 : bccSites = PacketsGen.bccSites := rfl
+  have e3 : (ogSet : Set R3) = PacketsGen.ogSet := rfl
+  have e4 : bullHorns = PacketsGen.bullHorns := by
+    unfold bullHorns PacketsGen.bullHorns
+    rw [e1, e2, e3]
+  rw [e4]
+  exact PacketsGen.bullHorns_volume"""),
+    ]),
 ]
 
 HEADER = '''/-!
-# Reading the Voids, Theorems 1 and 2: the OG and the cut OG have nonzero Dehn invariants, their adaptors carry minus that invariant, or a third of it, and their angles are independent of the golden angles
+# Reading the Voids, Theorems 1 and 2: the OG and the cut OG have nonzero Dehn invariants, their adaptors carry minus that invariant, or a third of it, and their angles are independent of the golden angles; the exact volumes of the OG and of the Bull-horns adaptor
 
 **Informal statement.** The Dehn invariant `dehnSet P` is defined from the set `P` alone, in `ℝ ⊗[ℚ] (ℝ / ℚπ)`, as in
 DICTO's *The Dehn Canon*: at a point `x` of `P` the directions that stay in `P` form a cone (`tcone`); where the
@@ -201,6 +219,14 @@ The angles (the paper gives numerical evidence; here it is proved).
     paper's golden angles δ (the fifth angle; its cosine equals `(τ - 1)/(√3 √(τ + 2))`) and β (the sixth).
 19. `cutOG_pentagon_angle_independent`: the same for the pentagon-edge angle `arccos(-cTP)` of the cut OG.
 
+The volumes (Mathlib's Lebesgue measure `MeasureTheory.volume` of the sets themselves).
+20. `og_volume`: `ogSet` has volume `32230080√5 - 25992000`; at the paper's scale (`ogSet` over 342) the OG has volume
+    `(1240√5 - 1000)/1539` ≈ 1.151861.
+21. `bcc_cell_volume`: the Voronoi cell of the hole `(bullH, 0, 0)` among all holes has volume `(4/3) bullH³`, a
+    third of the volume `4 bullH³` of the body-centred double network per OG.
+22. `bullHorns_volume` (**the volume of the Bull-horns OG adaptor**): `(4 bullH³ - vol OG)/3`; at the paper's scale
+    `(18728 - 6296√5)/41553` ≈ 0.111898, the paper's value.
+
 **Sources.** DICTO, *Reading the Voids: Spherical Waves, Harmonics and Golden Bricks in the Gaps of a Packing*
 (paper #96), Zenodo, version 4, doi:10.5281/zenodo.25417664: Theorems 1 and 2 and their statements in the abstract.
 The Dehn invariant is M. Dehn's (Math. Ann. 55, 1901); its set-defined form, the reading for sets that are not convex
@@ -216,7 +242,7 @@ group names its file. The Lean code was written with Claude (Anthropic).
 def build(solution):
     out = ["module", "", "public import Mathlib"]
     if solution:
-        out.append("public import Packets.Theorem2")
+        out += ["public import Packets.Theorem2", "public import Packets.BullVol"]
     out += ["", "@[expose] public section", "", HEADER, "", "namespace ReadingTheVoids", ""]
     for fname, opens, names, variables in DEFS:
         out += [f"-- from {fname.split('/')[-1]}", "section"]
