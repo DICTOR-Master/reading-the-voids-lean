@@ -15,7 +15,21 @@
     "ReadingTheVoids.og_obstruction_on_edges",
     "ReadingTheVoids.cutOG_obstruction_on_edges",
     "ReadingTheVoids.og_dehn_on_edges",
-    "ReadingTheVoids.cutOG_dehn_on_edges"
+    "ReadingTheVoids.cutOG_dehn_on_edges",
+    "ReadingTheVoids.voronoi_lattice",
+    "ReadingTheVoids.roomAdaptor_dehn",
+    "ReadingTheVoids.dehnLocal_convex",
+    "ReadingTheVoids.og_roomAdaptor_dehn",
+    "ReadingTheVoids.cutOG_roomAdaptor_dehn",
+    "ReadingTheVoids.no_zero_dissection",
+    "ReadingTheVoids.no_rational_dissection",
+    "ReadingTheVoids.og_network_packing",
+    "ReadingTheVoids.brick_dehn_zero",
+    "ReadingTheVoids.skin_dehn",
+    "ReadingTheVoids.roomAdaptor_fills",
+    "ReadingTheVoids.og_angles_independent",
+    "ReadingTheVoids.cutOG_pentagon_angle_independent",
+    "ReadingTheVoids.bullHorns_dehn"
   ],
   "definition_names": [],
   "permitted_axioms": [

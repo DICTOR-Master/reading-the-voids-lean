@@ -44,15 +44,22 @@ def statement(fname, name):
 
 DEFS = [
     ("Canon/DehnCanon1.lean", "open Real TensorProduct", ["ratPi", "Angle", "DehnSpace", "edgeTerm"], ""),
-    ("Canon/Dehn2Poly.lean", "open scoped RealInnerProductSpace\nopen Set", ["sol"],
+    ("Canon/Dehn2Poly.lean", "open scoped RealInnerProductSpace\nopen Set", ["sol", "IsPoly"],
      "variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]"),
     ("Canon/Dehn2Local.lean", "open scoped RealInnerProductSpace\nopen Set MeasureTheory Module TensorProduct",
      ["tcone", "linSpace", "wedgeSet", "wedgeAngle", "theta", "edgeAngle", "dehnSet"],
      "variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n"
      "  [MeasurableSpace E] [BorelSpace E]"),
-    ("Canon/Dehn2R3.lean", "open scoped RealInnerProductSpace", ["R3"], ""),
+    ("Canon/Dehn2R3.lean", "open scoped RealInnerProductSpace", ["R3", "cubeN", "cubeSet"], ""),
     ("Canon/Dehn4Similar.lean", "open scoped RealInnerProductSpace Pointwise\nopen Set MeasureTheory Measure Module TensorProduct",
      ["IsSimilarCopy"],
+     "variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n"
+     "  [MeasurableSpace E] [BorelSpace E]"),
+    ("Canon/Dehn4Rational.lean", "open scoped RealInnerProductSpace", ["crZ", "crN"], ""),
+    ("Canon/Dehn7Gold.lean", "open scoped RealInnerProductSpace Real",
+     ["q5", "rtZ", "rtN", "gpF", "gpB", "goldProlateSet", "goF", "goB", "goldOblateSet", "rdSet"], ""),
+    ("Canon/Dehn11Union.lean", "open scoped RealInnerProductSpace Real\nopen Set MeasureTheory Measure Module TensorProduct",
+     ["ltcone", "invSpace", "thetaLoc", "edgeAngleLoc", "dehnLocal"],
      "variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n"
      "  [MeasurableSpace E] [BorelSpace E]"),
     ("OGAngles.lean", "open Polynomial", ["cHex", "cTP", "cKK"], ""),
@@ -61,9 +68,13 @@ DEFS = [
     ("OGDehn.lean", "open scoped RealInnerProductSpace TensorProduct Pointwise\nopen Set", ["cutOGSet"], ""),
     ("OGEdges.lean", "open scoped RealInnerProductSpace TensorProduct Pointwise\nopen Set Module MeasureTheory", ["edgeSet", "edgesAtAngle"],
      ""),
+    ("Voronoi.lean", "open scoped RealInnerProductSpace TensorProduct Pointwise\nopen Set Module MeasureTheory",
+     ["voronoi", "latticeOf", "roomAdaptor"], ""),
+    ("BullHorns.lean", "open scoped RealInnerProductSpace TensorProduct Pointwise\nopen Set Module MeasureTheory",
+     ["bullH", "bccSites", "bccHoles", "bullHorns"], ""),
 ]
 
-# (library file, the opens of its section, [(theorem, proof term in the library)])
+# (library file, the opens of its section, [(theorem, proof term in the library, or PROOF and the proof lines)])
 THEOREM_FILES = [
     ("OGDehn.lean", "open scoped RealInnerProductSpace TensorProduct Pointwise\nopen Set", [
     ("og_dehn", "PacketsGen.og_dehn"),
@@ -83,10 +94,41 @@ THEOREM_FILES = [
     ("og_dehn_on_edges", "PacketsGen.og_dehn_on_edges"),
     ("cutOG_dehn_on_edges", "PacketsGen.cutOG_dehn_on_edges"),
     ]),
+    ("Voronoi.lean", "open scoped RealInnerProductSpace TensorProduct Pointwise\nopen Set Module MeasureTheory", [
+    ("voronoi_lattice", "PacketsGen.voronoi_lattice b c"),
+    ("roomAdaptor_dehn", "PacketsGen.roomAdaptor_dehn b c hP hpack"),
+    ]),
+    ("Theorem2.lean", "open scoped RealInnerProductSpace TensorProduct Pointwise\nopen Set Module MeasureTheory", [
+    ("dehnLocal_convex", "PacketsGen.dehnLocal_convex hP"),
+    ("og_roomAdaptor_dehn", "PacketsGen.og_roomAdaptor_dehn b c hQ hpack"),
+    ("cutOG_roomAdaptor_dehn", "PacketsGen.cutOG_roomAdaptor_dehn b c hQ hpack"),
+    ("no_zero_dissection", "PacketsGen.no_zero_dissection hA p hp hd h0"),
+    ("no_rational_dissection", "PacketsGen.no_rational_dissection hA p hp hd hang"),
+    ("og_network_packing", "PacketsGen.og_network_packing"),
+    ("brick_dehn_zero", "PacketsGen.brick_dehn_zero h"),
+    ("skin_dehn", "PacketsGen.skin_dehn hC hP hCd h0 hcov"),
+    ("roomAdaptor_fills", "PacketsGen.roomAdaptor_fills b c P"),
+    ]),
+    ("OGIndependent.lean", "open scoped Real", [
+    ("og_angles_independent", "PacketsGen.og_angles_independent a b c d e f h"),
+    ("cutOG_pentagon_angle_independent", "PacketsGen.cutOG_pentagon_angle_independent a c d e f h"),
+    ]),
+    ("BullHorns.lean", "open scoped RealInnerProductSpace TensorProduct Pointwise\nopen Set Module MeasureTheory", [
+    ("bullHorns_dehn", """PROOF
+  have e1 : voronoi bccHoles !₂[bullH, 0, 0] =
+      PacketsGen.voronoi PacketsGen.bccHoles !₂[PacketsGen.bullH, 0, 0] := rfl
+  have e2 : bccSites = PacketsGen.bccSites := rfl
+  have e3 : (ogSet : Set R3) = PacketsGen.ogSet := rfl
+  have e4 : bullHorns = PacketsGen.bullHorns := by
+    unfold bullHorns PacketsGen.bullHorns
+    rw [e1, e2, e3]
+  rw [e4]
+  exact PacketsGen.bullHorns_dehn"""),
+    ]),
 ]
 
 HEADER = '''/-!
-# Reading the Voids, Theorem 1: the OG and the cut OG have nonzero Dehn invariants, share their 120 hexagon-rim edges, and the obstruction lives only on the edges
+# Reading the Voids, Theorems 1 and 2: the OG and the cut OG have nonzero Dehn invariants, their adaptors carry minus that invariant, or a third of it, and their angles are independent of the golden angles
 
 **Informal statement.** The Dehn invariant `dehnSet P` is defined from the set `P` alone, in `ℝ ⊗[ℚ] (ℝ / ℚπ)`, as in
 DICTO's *The Dehn Canon*: at a point `x` of `P` the directions that stay in `P` form a cone (`tcone`); where the
@@ -103,6 +145,7 @@ The OG (DICTO's Ogdoecontahedron, `ogSet`, 80 inequalities) and the cut OG (`cog
 inequalities) are the solution sets of their face inequalities `⟪N k, x⟫ ≤ B k`, exact in ℚ(√5); the OG's corners
 are those of the paper times 342, the cut OG's times 18. The hexagon-rim angle is `arccos(-cHex)`.
 
+Theorem 1.
 1. `og_dehn`: the OG's invariant is `60 · (54 + 6√5) ⊗ arccos(-cKK) + 120 · 38√3(√5 - 1) ⊗ arccos(-cHex)`
    (the paper's 60 kite–kite and 120 hexagon-rim edges).
 2. `og_dehn_ne_zero` (**Theorem 1, the OG**): `dehnSet ogSet ≠ 0`.
@@ -121,20 +164,59 @@ are those of the paper times 342, the cut OG's times 18. The hexagon-rim angle i
 9. `og_dehn_on_edges`, `cutOG_dehn_on_edges`: each Dehn invariant is the same sum taken over the points of the edges
    only.
 
+Theorem 2. An adaptor is not convex, so its invariant is read near each point (`dehnLocal`, from DICTO's *The Dehn
+Canon*, version 2): the cone at `x` is the set of directions that stay in the set for a short way (`ltcone`), its line
+is the set of directions along which the cone is unchanged by translation (`invSpace`), and the angle is the same
+sector share (`thetaLoc`, `edgeAngleLoc`); for a convex polytope (`IsPoly`: a bounded intersection of finitely many
+half-spaces) `dehnLocal` is `dehnSet` (`dehnLocal_convex`). `voronoi S p` is the set of points at least as near to `p` as to every point of
+`S`; `latticeOf b` is the lattice of the whole-number combinations of a basis `b`; `roomAdaptor b c P` is the Voronoi
+cell of the room centre `c` among the centres `c + l` minus the open solids `l +ᵥ P`, `l` in the lattice. In the
+body-centred double network, at the scale of `ogSet`, the OGs sit at the sites `bullH · (i, j, k)` with `i`, `j`, `k`
+whole numbers all even or all odd (`bccSites`), `bullH = 76 + 76√5` (342 times the paper's `a/2 = 4φ/9`); the holes
+(`bccHoles`) are the other points `bullH · (i, j, k)`; DICTO's Bull-horns OG adaptor `bullHorns` is the Voronoi cell of
+the hole `(bullH, 0, 0)` among all holes minus the open OGs.
+10. `voronoi_lattice`: for every lattice and every centre `c`, the Voronoi cell is a convex polytope of Dehn invariant
+    zero whose lattice translates cover space with pairwise disjoint interiors.
+11. `roomAdaptor_dehn` (**Theorem 2, lattice packings**): for every lattice packing of a convex polytope `P` and every
+    room centre, `dehnLocal (roomAdaptor b c P) = -dehnSet P`.
+12. `og_roomAdaptor_dehn`, `cutOG_roomAdaptor_dehn`: for every lattice packing of a similar copy `Q` of the OG, or of
+    the cut OG, the room adaptor has invariant `-dehnSet Q`, and it is not zero.
+13. `og_network_packing`: the OGs of the body-centred double network do not overlap.
+14. `bullHorns_dehn` (**Theorem 2, the Bull-horns OG adaptor**): `dehnLocal bullHorns = -(1/3) • dehnSet ogSet`, and
+    it is not zero.
+15. `no_zero_dissection`, `no_rational_dissection` (**no dissection**): a set with `dehnLocal ≠ 0` is no finite union,
+    with pairwise disjoint interiors, of convex polytopes of Dehn invariant zero; in particular of convex polytopes
+    all of whose dihedral angles are rational multiples of π (angle class `edgeAngle` zero at every point). `brick_dehn_zero`: every similar
+    copy of the prolate or oblate golden rhombohedron (`goldProlateSet`, `goldOblateSet`), of the cube (`cubeSet 1`)
+    or of the rhombic dodecahedron (`rdSet 1`) has Dehn invariant zero.
+16. `skin_dehn` (the Golden Skin, for every cluster): a finite cluster of convex polytopes of Dehn invariant zero
+    that covers a convex polytope `P`, minus the open `P`, has invariant `-dehnSet P`.
+17. `roomAdaptor_fills`: the lattice translates of the room adaptor, with the open solids, cover space.
+
+The angles (the paper gives numerical evidence; here it is proved).
+18. `og_angles_independent`: if `a · arccos(-cKK) + b · arccos(-cHex) + c · arccos(1/3) + d · arccos(1/√5)
+    + e · arccos((3 - √5)/√(3(10 - 2√5))) + f · arccos((τ + 1)/(√3 √(τ + 2)))`, `τ = (1 + √5)/2`, with rational
+    `a`, …, `f`, is a rational multiple of π, then `a = 0` and `b = 0`: the two angles of the OG are independent of
+    π, of the tetrahedron's angle `arccos(1/3)`, of `arccos(1/√5)` (π minus the dodecahedron's angle) and of the
+    paper's golden angles δ (the fifth angle; its cosine equals `(τ - 1)/(√3 √(τ + 2))`) and β (the sixth).
+19. `cutOG_pentagon_angle_independent`: the same for the pentagon-edge angle `arccos(-cTP)` of the cut OG.
+
 **Sources.** DICTO, *Reading the Voids: Spherical Waves, Harmonics and Golden Bricks in the Gaps of a Packing*
-(paper #96), Zenodo, version 4, doi:10.5281/zenodo.25417664: Theorem 1 and its statement in the abstract. The Dehn
-invariant is M. Dehn's (Math. Ann. 55, 1901); its set-defined form is that of DICTO's *The Dehn Canon* (Palomar
-PALOMAR-2026-11-20-000003). The OG is DICTO's. Every definition and statement is copied character for character from
-the Lean library (namespaces `DehnCanon.Library` and `PacketsGen`, here `ReadingTheVoids`) by
-`scripts/mk_challenge.py`; the comment before each group names its file. The Lean code was written with Claude
-(Anthropic).
+(paper #96), Zenodo, version 4, doi:10.5281/zenodo.25417664: Theorems 1 and 2 and their statements in the abstract.
+The Dehn invariant is M. Dehn's (Math. Ann. 55, 1901); its set-defined form, the reading for sets that are not convex
+and its additivity are those of DICTO's *The Dehn Canon* (Palomar PALOMAR-2026-11-20-000003). Voronoi cells are
+G. Voronoi's (J. reine angew. Math. 134, 1908). The independence of the angles is proved by the method of
+J. H. Conway, C. Radin and L. Sadun (Discrete Comput. Geom. 22, 1999), at a prime above 109. The OG, the body-centred double network and the Bull-horns adaptor
+are DICTO's. Every definition and statement is copied character for character from the Lean library (namespaces
+`DehnCanon.Library` and `PacketsGen`, here `ReadingTheVoids`) by `scripts/mk_challenge.py`; the comment before each
+group names its file. The Lean code was written with Claude (Anthropic).
 -/'''
 
 
 def build(solution):
     out = ["module", "", "public import Mathlib"]
     if solution:
-        out.append("public import Packets.OGEdges")
+        out.append("public import Packets.Theorem2")
     out += ["", "@[expose] public section", "", HEADER, "", "namespace ReadingTheVoids", ""]
     for fname, opens, names, variables in DEFS:
         out += [f"-- from {fname.split('/')[-1]}", "section"]
@@ -150,7 +232,12 @@ def build(solution):
         out += [f"-- from {fname}", "section"] + opens.split("\n") + [""]
         for name, proof in theorems:
             out.append(statement(fname, name) + " := by")
-            out.append(f"  exact {proof}" if solution else "  sorry")
+            if not solution:
+                out.append("  sorry")
+            elif proof.startswith("PROOF\n"):
+                out.append(proof[len("PROOF\n"):])
+            else:
+                out.append(f"  exact {proof}")
             out.append("")
         out += ["end", ""]
     out += ["end ReadingTheVoids", ""]

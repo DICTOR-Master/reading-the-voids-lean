@@ -3,7 +3,7 @@
 version: "v0.4"
 
 project:
-  name: "Reading the Voids, Theorem 1: the OG and the cut OG have nonzero Dehn invariants, share their 120 hexagon-rim edges, and the obstruction lives only on the edges"
+  name: "Reading the Voids, Theorems 1 and 2: the OG and the cut OG have nonzero Dehn invariants, their adaptors carry minus that invariant, or a third of it, and their angles are independent of the golden angles"
   description: >-
     DICTO's paper "Reading the Voids" (paper #96) proves, as its Theorem 1,
     that DICTO's Ogdoecontahedron (the OG) and the cut OG have nonzero Dehn
@@ -38,6 +38,30 @@ project:
     120 of them: the two solids share their 120 hexagon-rim edges. For each solid every point with a nonzero angle class
     lies on an edge, and the Dehn invariant is the same sum taken over the
     points of the edges only: the obstruction lives only on the edges.
+    Version 2 also proves Theorem 2 (twelve statements). An adaptor is not
+    convex, so its invariant is read near each point (dehnLocal, from
+    version 2 of the Dehn Canon; for a convex polytope it is dehnSet). For
+    every lattice of 3-space the Voronoi cell of a point is a convex polytope
+    of Dehn invariant zero whose lattice translates tile; for every lattice
+    packing of a convex polytope P the room adaptor (the Voronoi cell of a
+    room centre minus the open solids) has invariant minus that of P, so for
+    every lattice packing of a similar copy of the OG or of the cut OG it is
+    minus the solid's invariant and not zero. In the body-centred double
+    network the OGs do not overlap, and DICTO's Bull-horns OG adaptor (the
+    Voronoi cell of a hole among all holes minus the open OGs) has invariant
+    minus a third of the OG's, not zero. A set with nonzero invariant is no
+    finite union, with disjoint interiors, of convex polytopes of invariant
+    zero, in particular of polytopes all of whose dihedral angles are
+    rational multiples of pi; the similar copies of the two golden
+    rhombohedra, of the cube and of the rhombic dodecahedron are such
+    pieces. A cluster of such pieces covering a convex polytope P, minus
+    the open P, has invariant minus that of P (the Golden Skin). Finally
+    (two statements) the two angles of the OG, and the pentagon-edge angle
+    of the cut OG, are independent over the rationals of pi, of the angles
+    arccos(1/3) and arccos(1/sqrt 5) and of the two angles of the golden
+    pieces; the paper gives numerical evidence for this, and here it is
+    proved by reading numbers on the unit circle at a prime of Q(sqrt 5)
+    above 109, the method of Conway, Radin and Sadun.
   authors:
     - name: "DICTO"
       orcid: "0009-0001-2620-2036"
@@ -60,7 +84,7 @@ sources:
         github: "DICTOR-Master"
     id: "doi:10.5281/zenodo.25417664"
     type: "paper"
-    location: "Zenodo, paper #96, version 4 (19 December 2026); Theorem 1"
+    location: "Zenodo, paper #96, version 4 (19 December 2026); Theorems 1 and 2"
     relationship: "formalizes"
     note: >-
       Theorem 1 (the OG and the cut OG have nonzero Dehn invariants) is
@@ -69,8 +93,15 @@ sources:
       statement in the abstract ("they share their 120 hexagon-rim edges,
       and the obstruction lives only on the edges") is shared_rim_edges,
       rim_edges_all, og_obstruction_on_edges and cutOG_obstruction_on_edges, with
-      og_dehn_on_edges and cutOG_dehn_on_edges. The OG and its name are
-      DICTO's. Not formalised: Theorem 2 and the rest of the paper.
+      og_dehn_on_edges and cutOG_dehn_on_edges. Theorem 2 is
+      roomAdaptor_dehn, og_roomAdaptor_dehn and cutOG_roomAdaptor_dehn
+      (lattice packings), bullHorns_dehn (the Bull-horns OG adaptor) and
+      no_zero_dissection, no_rational_dissection and brick_dehn_zero (no
+      dissection). The paper's numerical evidence on the angles is replaced
+      by og_angles_independent and cutOG_pentagon_angle_independent. The
+      OG, the body-centred double network, the Bull-horns adaptor and their
+      names are DICTO's. Not formalised: the numerical parts of the paper
+      (wave fields, the densest lattice, shares of volume filled, volumes).
     license: "CC-BY-SA-4.0"
     author_endorsement: "participated"
   - title: "Ueber den Rauminhalt"
@@ -94,8 +125,33 @@ sources:
     note: >-
       The development whose set-defined Dehn invariant, edge reading
       (IsEdgeData.dehnSet_eq) and similar copies this entry uses; 25 of its
-      modules are included unchanged under Packets/Canon.
+      modules are included unchanged under Packets/Canon, and the module
+      Dehn11Union of its version 2 (the invariant read near each point and
+      its additivity over finite unions) without its two edge-sum theorems.
     author_endorsement: "participated"
+  - title: "On angles whose squared trigonometric functions are rational"
+    authors:
+      - "J. H. Conway"
+      - "C. Radin"
+      - "L. Sadun"
+    id: "doi:10.1007/PL00009463"
+    type: "paper"
+    location: "Discrete and Computational Geometry 22 (1999) 321-332"
+    relationship: "background"
+    note: >-
+      Cited only. The method of the independence proof (numbers on the unit
+      circle read at a prime); their theorem concerns rational squared
+      cosines and is not used.
+    author_endorsement: "n/a"
+  - title: "Nouvelles applications des parametres continus a la theorie des formes quadratiques. Deuxieme memoire"
+    authors:
+      - "G. Voronoi"
+    id: "doi:10.1515/crll.1908.134.198"
+    type: "paper"
+    location: "Journal fuer die reine und angewandte Mathematik 134 (1908) 198-287"
+    relationship: "background"
+    note: "Cited only. Voronoi cells of a lattice."
+    author_endorsement: "n/a"
 
 related_formalizations:
   - id: "https://github.com/DICTOR-Master/dehn-canon-lean/blob/9ea20f6dfd64fc3f10f64b1fb59a754a77e5cf57/Challenge.lean"
@@ -103,11 +159,16 @@ related_formalizations:
     note: >-
       The Dehn Canon entry (PALOMAR-2026-11-20-000003): the set-defined Dehn
       invariant and Hilbert's third problem. This entry's library contains 25
-      of its modules unchanged (imports renamed to Packets.Canon), and its
-      Challenge copies the Canon's definitions of the invariant (ratPi, Angle,
-      DehnSpace, edgeTerm, sol, tcone, linSpace, wedgeSet, wedgeAngle, theta,
-      edgeAngle, dehnSet, R3, IsSimilarCopy) unchanged; it adds the OG, the
-      cut OG, their invariants and their edges.
+      of its modules unchanged (imports renamed to Packets.Canon) and its
+      module Dehn11Union (commit 5839a825f67e59e524db5bc7223d284ccb379eee)
+      without two theorems, and its
+      Challenge copies the Canon's definitions (ratPi, Angle,
+      DehnSpace, edgeTerm, sol, IsPoly, tcone, linSpace, wedgeSet, wedgeAngle, theta,
+      edgeAngle, dehnSet, R3, IsSimilarCopy, cubeN, cubeSet, crZ, crN, the
+      golden rhombohedra, rdSet, ltcone, invSpace, thetaLoc, edgeAngleLoc,
+      dehnLocal) unchanged; it adds the OG, the
+      cut OG, their invariants and their edges, the Voronoi cells of
+      lattices, the adaptors and the independence of the angles.
   - id: "https://github.com/DICTOR-Master/dehn-packets-lean"
     relationship: "other"
     note: >-
@@ -120,7 +181,7 @@ related_formalizations:
 
 status:
   scope: >-
-    Formalised (Challenge, fourteen theorems): og_dehn and cutOG_dehn (the
+    Formalised (Challenge, twenty-eight theorems): og_dehn and cutOG_dehn (the
     exact Dehn invariants of the OG and the cut OG, two edge terms each);
     og_dehn_ne_zero and cutOG_dehn_ne_zero (Theorem 1);
     og_similarCopy_dehn_ne_zero and cutOG_similarCopy_dehn_ne_zero (every
@@ -132,10 +193,24 @@ status:
     solids at the paper's scale are the same, 120 of them);
     og_obstruction_on_edges and cutOG_obstruction_on_edges (every point
     with a nonzero angle class lies on an edge) and og_dehn_on_edges and
-    cutOG_dehn_on_edges (the invariant read on the edges alone). Not
-    formalised: Theorem 2 (the room adaptors and DICTO's Bull-horns OG
-    adaptor) and the rest of the paper (waves, rooms, golden bricks,
-    computed in floating point).
+    cutOG_dehn_on_edges (the invariant read on the edges alone);
+    voronoi_lattice, roomAdaptor_dehn, dehnLocal_convex,
+    og_roomAdaptor_dehn, cutOG_roomAdaptor_dehn, og_network_packing,
+    bullHorns_dehn, no_zero_dissection, no_rational_dissection,
+    brick_dehn_zero, skin_dehn, roomAdaptor_fills (Theorem 2 and the exact
+    statements behind the golden bricks and the Golden Skin);
+    og_angles_independent and cutOG_pentagon_angle_independent (the
+    independence of the angles). Not formalised: the numerical parts of the
+    paper: the wave fields, harmonics and counts of critical points
+    (readings of functions sampled on a grid); the densest lattice packing
+    of the cut OG (found by numerical optimisation, no exact basis; Theorem
+    2 is proved for every lattice); the shares of volume filled by golden
+    bricks and the thickness of the Golden Skin (outputs of a greedy growth
+    with floating-point tests); the volumes (the Bull-horns adaptor's has
+    an exact form, which needs the exact volume of the OG as a Lean measure
+    on this entry's solution set and the volume of a Voronoi cell minus
+    overlapping solids). The paper's statement that the Dehn invariants of
+    the golden pieces lie in the span of its two golden angles and pi.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -168,7 +243,11 @@ automation:
     triangle-pentagon angle class; the shared edges of half the length; the
     OG's obstruction on the cut OG's edges; in rim_edges_all, 121 edges, and
     the triangle-pentagon angle in place of the hexagon-rim angle) were each
-    rejected, and the count 121 in rim_edges_all was refuted (controls run
+    rejected, and the count 121 in rim_edges_all was refuted; for Theorem 2
+    and the angles, the factor one half in place of one third in
+    bullHorns_dehn was refuted, and so was the independence statement with
+    the cut OG's pentagon-edge angle added to the list of the other angles
+    (controls run
     during development, not part of this repository). No independent
     human line-by-line audit of the Lean code has been made.
 
@@ -195,7 +274,35 @@ fidelity:
     60 counts the kite-kite edges of the OG and the triangle-pentagon edges
     of the cut OG is checked on the edge data in the library (og_card0,
     cog_card1), outside the comparison. The face names (kite, hexagon,
-    triangle, pentagon) are the paper's.
+    triangle, pentagon) are the paper's. (6) The invariant of an adaptor,
+    which is not convex, is dehnLocal (the cone of directions that stay in
+    the set for a short way; the directions along which that cone is
+    unchanged by translation), which equals dehnSet on convex polytopes
+    (dehnLocal_convex). (7) A lattice is the set of whole-number
+    combinations of a basis of 3-space; a lattice packing of Q is the
+    hypothesis that Q and each of its translates by nonzero lattice vectors
+    have disjoint interiors; the room adaptor is the Voronoi cell of the room
+    centre c among the centres c + l minus the open solids, for every c (the
+    paper's room centres are particular choices of c). (8) The Bull-horns
+    adaptor is stated at the scale of ogSet (342 times the paper's): sites
+    bullH (i, j, k) with i, j, k all even or all odd, bullH = 76 + 76 sqrt 5;
+    it is the Voronoi cell of the hole (bullH, 0, 0) among all holes minus
+    the open OGs; minus a third is written -((1/3) • dehnSet ogSet) with a
+    rational scalar. (9) The paper's "no dissection uses only golden
+    rhombohedra, rhombic-dodecahedron rhombohedra, cubes, or any pieces whose
+    dihedral angles are rational multiples of pi" is stated for finite
+    unions of convex polytopes with pairwise disjoint interiors:
+    no_zero_dissection (pieces of invariant zero), no_rational_dissection
+    (pieces whose angle class is zero at every point) and brick_dehn_zero
+    (similar copies of the two golden rhombohedra, the cube, the rhombic
+    dodecahedron); rhombohedra cut from the rhombic dodecahedron are not
+    separate solids here. (10) The independence of the angles is stronger
+    than the paper's numerical statement and is stated for the two OG
+    angles (and, separately, the cut OG's pentagon-edge angle) against pi,
+    arccos(1/3), arccos(1/sqrt 5) and the two golden angles; the fifth angle
+    is written arccos((3 - sqrt 5)/sqrt(3(10 - 2 sqrt 5))), whose cosine
+    equals that of the paper's delta (cB_eq_delta in the library, not
+    compared).
 
 review:
   status: "self-assessed"
@@ -275,9 +382,72 @@ alignment:
       lean: "ReadingTheVoids.cutOG_dehn_on_edges"
       module: "Challenge"
       status: "proved"
+    - source: "#96, Theorem 2 (the room adaptor of a lattice packing of the OG)"
+      lean: "ReadingTheVoids.og_roomAdaptor_dehn"
+      module: "Challenge"
+      status: "proved"
+      note: "For every lattice, every room centre and every similar copy of the OG; from roomAdaptor_dehn."
+    - source: "#96, Theorem 2 (the room adaptor of a lattice packing of the cut OG)"
+      lean: "ReadingTheVoids.cutOG_roomAdaptor_dehn"
+      module: "Challenge"
+      status: "proved"
+    - source: "#96, Theorem 2 (the room adaptor of a lattice packing, any convex polytope)"
+      lean: "ReadingTheVoids.roomAdaptor_dehn"
+      module: "Challenge"
+      status: "proved"
+    - source: "#96, Theorem 2 (the Voronoi cell of the room centres)"
+      lean: "ReadingTheVoids.voronoi_lattice"
+      module: "Challenge"
+      status: "proved"
+      note: "A convex polytope of Dehn invariant zero whose lattice translates tile."
+    - source: "#96, Theorem 2 (the invariant of a set that is not convex)"
+      lean: "ReadingTheVoids.dehnLocal_convex"
+      module: "Challenge"
+      status: "proved"
+      note: "dehnLocal is dehnSet on convex polytopes."
+    - source: "#96, Theorem 2 (DICTO's Bull-horns OG adaptor)"
+      lean: "ReadingTheVoids.bullHorns_dehn"
+      module: "Challenge"
+      status: "proved"
+      note: "At the scale of ogSet; minus a third of the OG's invariant, not zero."
+    - source: "#96, the body-centred double network is a packing of OGs"
+      lean: "ReadingTheVoids.og_network_packing"
+      module: "Challenge"
+      status: "proved"
+    - source: "#96, Theorem 2 (no dissection into pieces of invariant zero)"
+      lean: "ReadingTheVoids.no_zero_dissection"
+      module: "Challenge"
+      status: "proved"
+    - source: "#96, Theorem 2 (no dissection into pieces whose dihedral angles are rational multiples of pi)"
+      lean: "ReadingTheVoids.no_rational_dissection"
+      module: "Challenge"
+      status: "proved"
+    - source: "#96, Theorem 2 (golden rhombohedra, cubes)"
+      lean: "ReadingTheVoids.brick_dehn_zero"
+      module: "Challenge"
+      status: "proved"
+    - source: "#96, the Golden Skin (exact statement behind the computed skins)"
+      lean: "ReadingTheVoids.skin_dehn"
+      module: "Challenge"
+      status: "proved"
+    - source: "#96, the adaptor and the solids fill space"
+      lean: "ReadingTheVoids.roomAdaptor_fills"
+      module: "Challenge"
+      status: "proved"
+    - source: "#96, the OG's angles against the golden angles (numerical evidence in the paper)"
+      lean: "ReadingTheVoids.og_angles_independent"
+      module: "Challenge"
+      status: "proved"
+      note: "Proved here; the paper reports a search for integer relations."
+    - source: "#96, the cut OG's pentagon-edge angle against the golden angles (numerical evidence in the paper)"
+      lean: "ReadingTheVoids.cutOG_pentagon_angle_independent"
+      module: "Challenge"
+      status: "proved"
 
 acknowledgements: >-
   Mathlib (inner product spaces, measure theory, exposed sets of convex analysis,
-  Real.isIntegral_two_mul_cos_rat_mul_pi) and the
+  Real.isIntegral_two_mul_cos_rat_mul_pi, Zsqrtd, ZMod, the complex
+  exponential) and the
   Lean FRO toolchain; the Palomar template. M. Dehn (1901), whose invariant
-  the result rests on.
+  the result rests on; G. Voronoi (1908); J. H. Conway, C. Radin and
+  L. Sadun (1999), whose method the independence proof follows.
